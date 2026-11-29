@@ -23,13 +23,9 @@
 
 *A handpicked collection of apps I actually find useful — for privacy, productivity, music, and everyday life.*
 
-<table width="100%" align="center" style="width:100%; table-layout:fixed; border-collapse:collapse;">
-<tr>
-<td width="50%" valign="top">
 
-<img src="https://raw.githubusercontent.com/RookieEnough/Orion-Store/main/assets/feature-release.svg" width="64" alt="Personal Choice">
 
-### Personal Choice
+## Personal Choice
 
 **[EHSAAN PLAY](https://ehsaanplay.ai.studio)**  
 Watchlist manager
@@ -44,13 +40,7 @@ Music app with great visuals
 Privacy-focused browsing
 
 
-
-</td>
-<td width="50%" valign="top">
-
-<img src="https://raw.githubusercontent.com/RookieEnough/Orion-Store/main/assets/feature-sentinel.svg" width="64" alt="Privacy">
-
-### Privacy & Communication
+## Privacy & Communication
 
 **[Proton Mail](https://play.google.com/store/apps/details?id=ch.protonmail.android)**  
 Private email
@@ -61,14 +51,7 @@ Two-factor authentication
 **[Fossify Apps](https://play.google.com/store/apps/dev?id=7297838378654322558&hl=en_IN)**  
 Open-source utilities
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-<img src="https://raw.githubusercontent.com/RookieEnough/Orion-Store/main/assets/feature-tools.svg" width="64" alt="Productivity">
-
-### Productivity & Life
+## Productivity & Life
 
 **[Grit](https://github.com/shub39/Grit/releases)**  
 Habit tracking
@@ -82,12 +65,7 @@ Digital wellbeing
 **[Tomato Pomodoro](https://github.com/nsh07/Tomato)**  
 Focus sessions
 
-</td>
-<td width="50%" valign="top">
-
-<img src="https://raw.githubusercontent.com/RookieEnough/Orion-Store/main/assets/feature-palette.svg" width="64" alt="Entertainment">
-
-### Media & Entertainment
+## Media & Entertainment
 
 **[Re-Tune](https://github.com/Juanoto2012/ReTune)**  
 Music discovery and listening
@@ -101,14 +79,7 @@ Music player
 **[CloudStream](https://github.com/recloudstream/cloudstream)**  
 Video streaming client
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-<img src="https://raw.githubusercontent.com/RookieEnough/Orion-Store/main/assets/feature-dev.svg" width="64" alt="Useful Tools">
-
-### Useful Tools
+## Useful Tools
 
 **[EHSAAN QR](https://ehsaanqr.ai.studio)**  
 QR code tools
@@ -128,12 +99,7 @@ Screen recording
 **[ObtainX](https://github.com/bikram-agarwal/ObtainX)**  
 App updates
 
-</td>
-<td width="50%" valign="top">
-
-<img src="https://raw.githubusercontent.com/RookieEnough/Orion-Store/main/assets/feature-orbit.svg" width="64" alt="Other Stuff">
-
-### Other Stuff
+## Other Stuff
 
 **[TRACKHOP](https://github.com/xlollx/Trackhop/releases)**  
 Transfer listening activity between music services
@@ -150,10 +116,20 @@ Local file sharing
 **[Battery Guru](https://play.google.com/store/apps/details?id=com.paget96.batteryguru&pcampaignid=web_share)**  
 Battery statistics
 
-</td>
-</tr>
-</table>
-  
+**[moneypal](https://github.com/sachit1751-art/MoneyPal)**
+expence manager
+
+**[holehe](https://github.com/megadose/holehe)**
+check where you login
+
+**[openwhisper](https://github.com/OpenWhispr/openwhispr)**
+alternate of whisper flow
+
+**[ms activation script](https://github.com/massgravel/Microsoft-Activation-Scripts)**
+activate your windows at free
+
+
+
 ---
 
 <p align="center">
