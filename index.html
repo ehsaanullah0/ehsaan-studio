@@ -310,7 +310,7 @@
     }
 
     .spin-shape {
-      animation: spinSlow 48s linear infinite;
+      animation: spinSlow 18s linear infinite; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     /* Top Floating Bar */
@@ -1307,7 +1307,7 @@
         justify-content: center;
       }
 
-      .product-visual {
+      .product-visual, .support-qr-box {
         display: none;
       }
 
@@ -1732,6 +1732,12 @@
               </md-filled-button>
             </div>
                     </article>
+        </div>
+
+                <!-- Support Section Heading -->
+        <div id="support" style="margin-top: 64px;">
+          <h2 class="section-title">Support &amp; Contributions</h2>
+          <p class="section-lead">Help keep the wallpaper, movie, music collections, and open-source projects running.</p>
         </div>
 
         <!-- Support / UPI Payment Card -->
