@@ -1710,6 +1710,26 @@
       color: var(--md-sys-color-outline);
       opacity: 0.72;
     }
+    .label-mobile { display: none; }
+    @media (max-width: 600px) {
+      .label-desktop { display: none; }
+      .label-mobile { display: inline; }
+      .product-card .cta {
+        flex-wrap: nowrap !important;
+        gap: 8px !important;
+      }
+      .product-card md-filled-button,
+      .product-card md-outlined-button {
+        --md-filled-button-leading-space: 16px;
+        --md-filled-button-trailing-space: 16px;
+        --md-outlined-button-leading-space: 16px;
+        --md-outlined-button-trailing-space: 16px;
+        --md-filled-button-container-height: 46px;
+        --md-outlined-button-container-height: 46px;
+        --md-filled-button-label-text-size: 0.9rem;
+        --md-outlined-button-label-text-size: 0.9rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1844,11 +1864,11 @@
               <div class="cta">
                 <md-filled-button href="https://ehsaanplay.ai.studio" target="_blank">
                   <md-icon slot="icon">open_in_new</md-icon>
-                  Open Web App
+                  <span class="label-desktop">Open Web App</span><span class="label-mobile">Web App</span>
                 </md-filled-button>
                 <md-outlined-button href="https://github.com/ehsaanullah0/ehsaanplay" target="_blank">
                   <md-icon slot="icon">code</md-icon>
-                  View on GitHub
+                  <span class="label-desktop">View on GitHub</span><span class="label-mobile">GitHub</span>
                 </md-outlined-button>
               </div>
             </div>
@@ -1878,11 +1898,11 @@
               <div class="cta">
                 <md-filled-button href="https://ehsaanqr.ai.studio" target="_blank">
                   <md-icon slot="icon">open_in_new</md-icon>
-                  Open Web App
+                  <span class="label-desktop">Open Web App</span><span class="label-mobile">Web App</span>
                 </md-filled-button>
                 <md-outlined-button href="https://github.com/ehsaanullah0/ehsaanqr" target="_blank">
                   <md-icon slot="icon">code</md-icon>
-                  View on GitHub
+                  <span class="label-desktop">View on GitHub</span><span class="label-mobile">GitHub</span>
                 </md-outlined-button>
               </div>
             </div>
@@ -1912,11 +1932,11 @@
               <div class="cta">
                 <md-filled-button href="https://ehsaanflow.ai.studio" target="_blank">
                   <md-icon slot="icon">open_in_new</md-icon>
-                  Open Web App
+                  <span class="label-desktop">Open Web App</span><span class="label-mobile">Web App</span>
                 </md-filled-button>
                 <md-outlined-button href="https://github.com/ehsaanullah0/ehsaanflow" target="_blank">
                   <md-icon slot="icon">code</md-icon>
-                  View on GitHub
+                  <span class="label-desktop">View on GitHub</span><span class="label-mobile">GitHub</span>
                 </md-outlined-button>
               </div>
             </div>
@@ -1946,11 +1966,11 @@
               <div class="cta">
                 <md-filled-button href="https://ehsaancompress.ai.studio" target="_blank">
                   <md-icon slot="icon">open_in_new</md-icon>
-                  Open Web App
+                  <span class="label-desktop">Open Web App</span><span class="label-mobile">Web App</span>
                 </md-filled-button>
                 <md-outlined-button href="https://github.com/ehsaanullah0/ehsaancompress" target="_blank">
                   <md-icon slot="icon">code</md-icon>
-                  View on GitHub
+                  <span class="label-desktop">View on GitHub</span><span class="label-mobile">GitHub</span>
                 </md-outlined-button>
               </div>
             </div>
