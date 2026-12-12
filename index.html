@@ -1696,6 +1696,20 @@
       --md-filled-tonal-button-label-text-color: var(--md-sys-color-on-primary-container);
       --md-filled-tonal-button-icon-color: var(--md-sys-color-on-primary-container);
     }
+    .footer-signature {
+      display: flex;
+      justify-content: flex-start;
+      padding-top: 10px;
+    }
+    @media (max-width: 1024px) {
+      .footer-signature { justify-content: center; padding-top: 16px; }
+    }
+    .footer-signature svg {
+      width: 190px;
+      height: auto;
+      color: var(--md-sys-color-outline);
+      opacity: 0.72;
+    }
   </style>
 </head>
 <body>
@@ -1753,7 +1767,7 @@
               Visit Blog
             </md-filled-tonal-button>
             <md-filled-button class="hero-support-btn" href="#support">
-              <md-icon slot="icon">volunteer_activism</md-icon>
+              <md-icon slot="icon">payments</md-icon>
               Support
             </md-filled-button>
           </div>
@@ -2104,6 +2118,12 @@
       <div>
         <b>EHSAAN STUDIO</b>
         <p>Built by Ehsaan Ullah &middot; Tech &amp; Legal Expert. Inspired by Material 3 Expressive.</p>
+        <div class="footer-signature" aria-label="Signature">
+      <svg viewBox="0 0 260 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M112 22 C85 16, 42 28, 32 45 C24 58, 48 62, 72 48 C84 41, 90 34, 84 32 C77 30, 72 40, 80 46 C87 51, 98 46, 104 39 C108 34, 102 32, 99 38 C96 44, 104 49, 112 43 C118 38, 122 26, 124 20 C123 30, 121 42, 123 47 C125 50, 132 39, 137 38 C142 37, 143 45, 147 46 C152 47, 158 39, 163 37 C167 36, 169 42, 164 46 C160 49, 155 46, 158 41 C162 36, 172 37, 175 43 C178 47, 185 37, 190 37 C194 37, 194 45, 199 46 C206 48, 224 46, 244 40" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M88 60 Q135 58 176 58" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
       </div>
     </div>
 
@@ -2118,7 +2138,7 @@
       <div>
         <h4>Subsidiaries</h4>
         <a href="https://ehsaan.odoo.com/" target="_blank">Ehsaan Blog</a>
-        <a href="https://ehsaan.odoo.com/" target="_blank">Wallpapers Library</a>
+        <a href="https://cal.com/worsmon/short" target="_blank">Book Appointment</a>
         <a href="https://github.com/ehsaanullah0" target="_blank">GitHub Profile</a>
         <a href="mailto:worsmon@proton.me">worsmon@proton.me</a>
       </div>
@@ -2128,6 +2148,7 @@
         <a href="https://github.com/material-components/material-web" target="_blank">Material Web</a>
       </div>
     </div>
+    
   </footer>
 
   <!-- Appearance Modal -->
