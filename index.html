@@ -1,206 +1,1456 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-dark="false">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f2eee3">
-<title>Level Record — Personal Progress</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --cream:#f2eee3;--paper:#faf8f1;--ink:#171713;--muted:#77766d;
-  --line:#d9d4c7;--lime:#d7ff42;--pink:#ff77b7;--blue:#8ce8ff;
-  --font:"Google Sans Flex","Google Sans",Arial,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:auto}
-body{margin:0;background-color:var(--cream);background-image:radial-gradient(#17171318 .8px,transparent .8px);background-size:13px 13px;color:var(--ink);font-family:var(--font);font-optical-sizing:auto}
-button,input,textarea{font:inherit}
-.page{width:100%;max-width:none;margin:0 auto;padding:28px clamp(18px,3.2vw,54px) 64px}
-header{display:flex;justify-content:space-between;align-items:center;padding:4px 0 24px;border-bottom:2px solid var(--ink);position:relative}
-header:after{content:"";position:absolute;bottom:-5px;left:0;width:78px;height:5px;background:var(--lime)}
-.brand{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-.header-note{font-size:11px;color:var(--muted);letter-spacing:.5px}
-.intro{padding:48px 0 42px;display:flex;justify-content:space-between;align-items:end;gap:30px;position:relative}
-.intro:before{content:"LEVEL UP";position:absolute;right:5px;top:8px;font-size:10px;font-weight:800;letter-spacing:3px;writing-mode:vertical-rl;border-left:1px solid var(--ink);padding:8px 0 8px 7px}
-.intro h1{max-width:760px;text-transform:uppercase}
-.intro h1:after{content:"";display:block;width:118px;height:12px;background:var(--lime);margin-top:17px}
-.kicker{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#6c6b60}
-.intro h1{font-size:clamp(38px,6vw,66px);font-weight:700;letter-spacing:-3px;line-height:.98;margin:12px 0 12px}
-.intro p{font-size:13px;color:var(--muted);line-height:1.7;margin:0;max-width:480px}
- .overview{min-width:180px;padding:17px 19px;background:var(--lime);border:2px solid var(--ink);border-radius:0;box-shadow:6px 6px 0 var(--ink);transform:rotate(1deg)}
-.overview span{display:block;font-size:9px;font-weight:800;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
-.overview strong{display:block;font-size:26px;font-weight:700;margin-top:5px;letter-spacing:-1px}
-.level-section{min-height:0;padding:clamp(24px,3vw,46px);margin:0 0 34px;border:1.5px solid #24231f;background:rgba(250,248,241,.58);display:flex;flex-direction:column;justify-content:flex-start}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EHSAAN STUDIO â€” Tech &amp; Legal Expert</title>
+  <meta name="description" content="THE ULTIMATE EHSAAN PROJECTS â€” Tech &amp; Legal Expert, open-source tools, personal documentation, and wallpaper collections.">
+  <meta name="theme-color" content="#f9faef">
+  <link rel="icon" type="image/jpeg" href="./assets/ehsaan-profile.jpeg">
 
-.level-current{
-  display:inline-flex;align-items:center;gap:10px;align-self:flex-end;
-  margin:0 0 22px;padding:9px 13px;background:var(--lime);
-  border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
-  color:var(--ink);transform:rotate(1deg)
-}
-.level-current span{font-size:9px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
-.level-current strong{font-size:18px;font-weight:800;letter-spacing:-.5px}
+  <!-- Google Fonts: Google Sans Flex (with Rounded axis) & Material Symbols Rounded -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,0,100&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet">
 
-.level-heading{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:start;margin-bottom:28px}
-.level-number{font-size:clamp(100px,17vw,190px);line-height:.75;font-weight:800;letter-spacing:-12px;color:var(--ink);position:relative;z-index:1;text-shadow:4px 4px 0 var(--lime)}
-.level-number:after{content:"";display:block;width:35px;height:9px;background:var(--lime);margin:20px 0 0 9px}
-.level-meta{padding-top:5px}
-.level-index{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--muted);text-transform:uppercase}
-.level-meta h2{font-size:clamp(28px,4vw,43px);letter-spacing:-1.5px;line-height:1.05;margin:9px 0 14px;font-weight:800;text-transform:uppercase}
-.level-meta h2:after{content:"";display:block;width:72px;height:6px;background:var(--lime);margin-top:12px}
-.level-two .level-meta h2:after{background:var(--pink)}
-.level-meta p{font-size:12px;color:var(--muted);line-height:1.6;margin:0;max-width:480px}
-.level-progress{margin-top:20px;max-width:420px}
-.progress-label{display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:.7px;margin-bottom:8px}
-.progress-track{height:5px;background:#dfdbcf;width:100%}
-.progress-fill{height:5px;width:0;background:var(--ink)}
-.mission-title{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding:0 0 11px;margin-bottom:0}
-.mission-title h3{display:inline-block;background:var(--lime);padding:7px 10px;margin-left:-10px}
-.level-two .mission-title h3{background:var(--pink)}
-.mission-title h3{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;margin:0;font-weight:800}
-.mission-title span{font-size:10px;color:var(--muted)}
-.mission-list{border-bottom:1px solid var(--line)}
-.mission{display:grid;grid-template-columns:38px 1fr;gap:15px;align-items:start;padding:23px 10px;border-bottom:1px solid var(--line);position:relative}
-.mission:nth-child(odd){background:#f1eee5}
-.mission-no{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;background:transparent;color:var(--ink);font-size:10px;font-weight:800;position:relative;isolation:isolate}
-.mission-no:before{content:"";position:absolute;inset:4px;border:1.5px solid var(--ink);border-radius:50%;z-index:-1}
-.level-two .mission-no{border-color:var(--ink)}
-.level-two .mission-no:before{border-color:var(--ink)}
-.level-two .mission:nth-child(even){background:#f6e9ef}
-.mission:last-child{border-bottom:0}
-.mission-no{font-size:11px;font-weight:700;color:var(--muted);padding-top:2px}
-.mission-name{font-size:17px;font-weight:650;line-height:1.45}
-.mission-detail{font-size:12px;color:var(--muted);line-height:1.6;margin-top:5px}
-.record:first-child:before,.record:last-child:before{content:"";position:absolute;top:0;left:0;width:46px;height:5px;background:var(--lime)}
-.level-footer{display:flex;justify-content:space-between;gap:20px;margin-top:22px;padding-top:13px;border-top:1px solid var(--line);font-size:9px;font-weight:700;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
-.level-footer strong{color:var(--ink)}
-.level-two .level-number:after{background:var(--pink)}
-.level-two .level-number{text-shadow:4px 4px 0 var(--pink)}
+  <!-- Material Web Components -->
+  <script type="module" src="https://esm.run/@material/web/all.js"></script>
 
+  <style id="theme">
+    /* Material 3 Expressive Light & Dark Tokens */
+    :root,
+    html[data-dark="false"] {
+      --md-sys-color-background: #f9faef;
+      --md-sys-color-on-background: #1a1d16;
+      --md-sys-color-surface: #f9faef;
+      --md-sys-color-surface-container-lowest: #ffffff;
+      --md-sys-color-surface-container-low: #f3f5e9;
+      --md-sys-color-surface-container: #edefe4;
+      --md-sys-color-surface-container-high: #e8e9de;
+      --md-sys-color-surface-container-highest: #e2e3d9;
+      --md-sys-color-on-surface: #1a1d16;
+      --md-sys-color-on-surface-variant: #44483e;
+      --md-sys-color-outline: #74796c;
+      --md-sys-color-outline-variant: #c4c8ba;
+      --md-sys-color-primary: #4a672d;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #cbeea5;
+      --md-sys-color-on-primary-container: #334e17;
+      --md-sys-color-secondary: #57624a;
+      --md-sys-color-on-secondary: #ffffff;
+      --md-sys-color-secondary-container: #dbe7c8;
+      --md-sys-color-on-secondary-container: #404a34;
+      --md-sys-color-tertiary: #386664;
+      --md-sys-color-on-tertiary: #ffffff;
+      --md-sys-color-tertiary-container: #bbece9;
+      --md-sys-color-on-tertiary-container: #1e4e4c;
+      color-scheme: light;
+    }
 
+    html[data-dark="true"] {
+      --md-sys-color-background: #12140e;
+      --md-sys-color-on-background: #e2e3d9;
+      --md-sys-color-surface: #12140e;
+      --md-sys-color-surface-container-lowest: #0d0f09;
+      --md-sys-color-surface-container-low: #1a1d16;
+      --md-sys-color-surface-container: #1e211a;
+      --md-sys-color-surface-container-high: #282b24;
+      --md-sys-color-surface-container-highest: #33362e;
+      --md-sys-color-on-surface: #e2e3d9;
+      --md-sys-color-on-surface-variant: #c4c8ba;
+      --md-sys-color-outline: #8e9285;
+      --md-sys-color-outline-variant: #44483e;
+      --md-sys-color-primary: #afd18c;
+      --md-sys-color-on-primary: #1d3704;
+      --md-sys-color-primary-container: #334e17;
+      --md-sys-color-on-primary-container: #cbeea5;
+      --md-sys-color-secondary: #bfcbad;
+      --md-sys-color-on-secondary: #2a331f;
+      --md-sys-color-secondary-container: #404a34;
+      --md-sys-color-on-secondary-container: #dbe7c8;
+      --md-sys-color-tertiary: #a0cfcc;
+      --md-sys-color-on-tertiary: #003735;
+      --md-sys-color-tertiary-container: #1e4e4c;
+      --md-sys-color-on-tertiary-container: #bbece9;
+      color-scheme: dark;
+    }
 
+    *, *::before, *::after { box-sizing: border-box; }
 
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Google Sans Flex', system-ui, -apple-system, sans-serif;
+      font-variation-settings: 'ROND' 100;
+      background: var(--md-sys-color-background);
+      color: var(--md-sys-color-on-background);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
 
-.current-level span{font-size:10px;font-weight:800;letter-spacing:1.5px}
-.current-level strong{font-size:clamp(32px,5vw,54px);font-weight:800;letter-spacing:-2px}
-@media(max-width:650px){
-  
+    body, button, input, select, textarea {
+      font-family: 'Google Sans Flex', system-ui, -apple-system, sans-serif;
+      font-variation-settings: 'ROND' 100;
+    }
 
-.end-note{margin-top:18px;padding:17px 14px;border:2px solid var(--ink);background:var(--lime);display:flex;justify-content:space-between;gap:15px;color:var(--ink);font-size:10px;font-weight:800;letter-spacing:1px}
-.reset{border:1px solid var(--line);background:transparent;padding:8px 12px;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer;color:var(--ink)}
-.reset:hover{background:var(--ink);color:var(--paper)}
-@media(max-width:650px){
- .page{padding:20px 18px 45px}header{align-items:flex-start}.header-note{max-width:120px;text-align:right;line-height:1.5}
- .intro{padding:34px 0 28px;display:block}.overview{margin-top:22px;max-width:220px}
- .level-section{min-height:auto;padding:27px 18px 32px;margin-bottom:28px;box-shadow:5px 5px 0 var(--ink)}
- .level-section:after{font-size:7px;right:10px;top:10px;padding:6px 7px}.level-current{align-self:flex-start;margin-bottom:20px}
- .intro:before{display:none}
- .intro h1{font-size:38px;letter-spacing:-1.8px}
- .overview{transform:none;box-shadow:4px 4px 0 var(--ink)}
- .level-heading{grid-template-columns:105px 1fr;gap:17px}.level-number{font-size:112px;letter-spacing:-8px}
- .level-meta h2{font-size:29px}.mission{grid-template-columns:24px 1fr 23px;gap:10px;padding:18px 0}
- .mission-name{font-size:13px} .level-footer{line-height:1.6}.end-note{flex-direction:column}
-}
-@media print{
- @page{size:A4;margin:15mm}
- body{background:#fff}.page{max-width:none;padding:0}
- header,.end-note .reset{display:none}
- .level-section{min-height:0;page-break-after:always;padding:10mm 0}
- .level-section:last-of-type{page-break-after:auto}
- }
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
 
-/* Simple mission dots: no numbers, rings, or outlines. */
-.mission-no{
-  display:inline-block;
-  width:6px;height:6px;min-width:6px;
-  margin:9px 0 0 13px;padding:0;
-  border:0;border-radius:50%;
-  background:var(--ink);
-  font-size:0;line-height:0;
-}
-.mission-no:before{display:none}
-.level-two .mission-no{border:0;background:var(--ink)}
-.level-two .mission-no:before{display:none}
+    md-icon, .material-symbols-rounded {
+      font-family: 'Material Symbols Rounded';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 22px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      -webkit-font-smoothing: antialiased;
+    }
 
+    /* Expressive Bounce Effect on Every Button Click */
+    md-filled-button,
+    md-filled-tonal-button,
+    md-outlined-button,
+    md-icon-button,
+    .nav a {
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, color 0.2s ease;
+    }
 
-.intro>div:first-child{display:flex;flex-direction:column;align-items:flex-start;width:100%}
-.intro .level-current{align-self:flex-end;margin:0 0 26px}
+    md-filled-button:active,
+    md-filled-tonal-button:active,
+    md-outlined-button:active,
+    md-icon-button:active,
+    .nav a:active {
+      transform: scale(0.92);
+    }
 
-</style>
+    .is-bouncing {
+      animation: expressiveBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes expressiveBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(0.91); }
+      70% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    /* Rotating Expressive Shape Animation */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .spin-shape {
+      animation: spinSlow 48s linear infinite;
+    }
+
+    /* Top Floating Bar */
+    .topbar-wrap {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+
+    .topbar {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: min(1160px, 100%);
+      padding: 8px 12px 8px 10px;
+      background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 85%, transparent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 999px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--md-sys-color-on-surface);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      padding-right: 6px;
+    }
+
+    .brand-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--md-sys-color-primary);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--md-sys-color-on-surface-variant);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .gh-icon {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .version-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+      font-weight: 800;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--md-sys-color-primary);
+    }
+
+    .lead {
+      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+      color: var(--md-sys-color-on-surface-variant);
+      max-width: 58ch;
+      margin: 0 0 28px;
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .platforms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .platforms span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-art {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-shape-wrap {
+      position: relative;
+      width: min(380px, 82vw);
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-shape-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      fill: var(--md-sys-color-primary-container);
+    }
+
+    .hero-profile-img {
+      position: relative;
+      z-index: 2;
+      width: 72%;
+      height: 72%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid var(--md-sys-color-surface);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Section Headings */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+
+    .section-lead {
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 1.08rem;
+      margin: 0 0 36px;
+      max-width: 62ch;
+    }
+
+    /* Personal Documentations Card (Exact pixelGram .channel card style) */
+    .docs-channel {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 32px;
+      min-height: 270px;
+      padding: 52px 44px;
+      border-radius: 36px;
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .docs-art {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      display: grid;
+      place-items: center;
+      color: var(--md-sys-color-on-primary);
+    }
+
+    .docs-art svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      fill: var(--md-sys-color-primary);
+    }
+
+    .docs-art md-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 38px;
+    }
+
+    .docs-copy h2 {
+      font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+      margin: 0 0 8px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .docs-copy p {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.9;
+      max-width: 56ch;
+    }
+
+    .docs-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 210px;
+    }
+
+    /* Full-Screen Products Showcase with Per-Card Material 3 Themes */
+    .products-wrapper {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-screen {
+      padding: 28px 0;
+    }
+
+    /* Per-Product Material 3 Theme Tokens */
+    .theme-play {
+      --card-bg: #eef0ff;
+      --card-border: #c5c9f2;
+      --card-accent: #4355b9;
+      --card-on-accent: #ffffff;
+      --card-container: #dee0ff;
+      --card-on-container: #00105c;
+    }
+    html[data-dark="true"] .theme-play {
+      --card-bg: #1c1f33;
+      --card-border: #3a4066;
+      --card-accent: #bac3ff;
+      --card-on-accent: #08218a;
+      --card-container: #293ca0;
+      --card-on-container: #dee0ff;
+    }
+
+    .theme-qr {
+      --card-bg: #eef5e3;
+      --card-border: #c4d3b0;
+      --card-accent: #4a672d;
+      --card-on-accent: #ffffff;
+      --card-container: #cbeea5;
+      --card-on-container: #334e17;
+    }
+    html[data-dark="true"] .theme-qr {
+      --card-bg: #1b2214;
+      --card-border: #3b472d;
+      --card-accent: #afd18c;
+      --card-on-accent: #1d3704;
+      --card-container: #334e17;
+      --card-on-container: #cbeea5;
+    }
+
+    .theme-flow {
+      --card-bg: #e4f4f3;
+      --card-border: #b3d4d2;
+      --card-accent: #006a6a;
+      --card-on-accent: #ffffff;
+      --card-container: #bbece9;
+      --card-on-container: #002020;
+    }
+    html[data-dark="true"] .theme-flow {
+      --card-bg: #132222;
+      --card-border: #2a4747;
+      --card-accent: #80d5d4;
+      --card-on-accent: #003737;
+      --card-container: #004f4f;
+      --card-on-container: #bbece9;
+    }
+
+    .theme-compress {
+      --card-bg: #fff0e6;
+      --card-border: #e5c3ad;
+      --card-accent: #8b5000;
+      --card-on-accent: #ffffff;
+      --card-container: #ffdcbe;
+      --card-on-container: #2c1600;
+    }
+    html[data-dark="true"] .theme-compress {
+      --card-bg: #261b12;
+      --card-border: #4d3724;
+      --card-accent: #ffb870;
+      --card-on-accent: #4a2800;
+      --card-container: #693c00;
+      --card-on-container: #ffdcbe;
+    }
+
+    .product-card {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+      padding: 48px;
+      border-radius: 40px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      --md-sys-color-primary: var(--card-accent);
+      --md-sys-color-on-primary: var(--card-on-accent);
+      --md-sys-color-primary-container: var(--card-container);
+      --md-sys-color-on-primary-container: var(--card-on-container);
+    }
+
+    .product-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      background: var(--card-container);
+      color: var(--card-on-container);
+    }
+
+    .product-card h3 {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      margin: 0 0 14px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .product-card .product-desc {
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 1.08rem;
+      margin: 0 0 24px;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--md-sys-color-on-surface);
+      font-weight: 500;
+    }
+
+    .feature-list md-icon {
+      color: var(--card-accent);
+      font-size: 20px;
+      margin-top: 2px;
+    }
+
+    .product-visual {
+      position: relative;
+      aspect-ratio: 1;
+      max-width: 340px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      place-items: center;
+    }
+
+    .product-visual svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      fill: var(--card-container);
+    }
+
+    /* Layered Material Color on Provided Product Icon */
+    .product-icon-layer {
+      position: relative;
+      z-index: 1;
+      width: 56%;
+      height: 56%;
+      border-radius: 28px;
+      padding: 16px;
+      background: color-mix(in srgb, var(--card-accent) 20%, var(--card-container));
+      border: 3px solid var(--card-accent);
+      box-shadow: 0 16px 36px color-mix(in srgb, var(--card-accent) 28%, transparent);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .product-icon-layer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--card-accent);
+      opacity: 0.16;
+      mix-blend-mode: color;
+      pointer-events: none;
+    }
+
+    .product-icon-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+
+    .flow-leaf-icon {
+      font-size: 84px !important;
+      color: var(--card-accent);
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 48;
+    }
+
+    /* Wallpaper Section (2 Grid Cards: Mobile & Desktop) */
+    .wallpaper-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .wallpaper-card {
+      position: relative;
+      padding: 36px;
+      border-radius: 32px;
+      background: var(--md-sys-color-surface-container-high);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 290px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .wallpaper-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .wallpaper-shape-bg {
+      position: absolute;
+      right: -36px;
+      bottom: -36px;
+      width: 210px;
+      height: 210px;
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wallpaper-card.wp-mobile .wallpaper-shape-bg {
+      fill: var(--md-sys-color-primary-container);
+    }
+
+    .wallpaper-card.wp-desktop .wallpaper-shape-bg {
+      fill: var(--md-sys-color-tertiary-container);
+    }
+
+    .wallpaper-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .wallpaper-icon-box {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+
+    .wallpaper-icon-box svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .wp-mobile .wallpaper-icon-box svg {
+      fill: var(--md-sys-color-primary-container);
+    }
+
+    .wp-mobile .wallpaper-icon-box md-icon {
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .wp-desktop .wallpaper-icon-box svg {
+      fill: var(--md-sys-color-tertiary-container);
+    }
+
+    .wp-desktop .wallpaper-icon-box md-icon {
+      color: var(--md-sys-color-on-tertiary-container);
+    }
+
+    .wallpaper-icon-box md-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 28px;
+    }
+
+    /* Music Collection Full-Width Cards */
+    .music-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .music-card {
+      position: relative;
+      width: 100%;
+      padding: 40px 44px;
+      border-radius: 36px;
+      background: var(--music-bg);
+      border: 1px solid var(--music-border);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 32px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      --md-sys-color-primary: var(--music-accent);
+      --md-sys-color-on-primary: var(--music-on-accent);
+      --md-sys-color-primary-container: var(--music-container);
+      --md-sys-color-on-primary-container: var(--music-on-container);
+    }
+
+    .music-card.flac-card {
+      --music-bg: #f3ecff;
+      --music-border: #d4c2f7;
+      --music-accent: #6750a4;
+      --music-on-accent: #ffffff;
+      --music-container: #eaddff;
+      --music-on-container: #21005d;
+    }
+    html[data-dark="true"] .music-card.flac-card {
+      --music-bg: #221c33;
+      --music-border: #4a3f6b;
+      --music-accent: #d0bcff;
+      --music-on-accent: #381e72;
+      --music-container: #4f378b;
+      --music-on-container: #eaddff;
+    }
+
+    .music-card.mp3-card {
+      --music-bg: #ffecf0;
+      --music-border: #f2c2ce;
+      --music-accent: #984061;
+      --music-on-accent: #ffffff;
+      --music-container: #ffd9e2;
+      --music-on-container: #3e001d;
+    }
+    html[data-dark="true"] .music-card.mp3-card {
+      --music-bg: #2b1921;
+      --music-border: #5c3747;
+      --music-accent: #ffb1c8;
+      --music-on-accent: #5e1133;
+      --music-container: #7b2949;
+      --music-on-container: #ffd9e2;
+    }
+
+    .music-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .music-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .music-shape-bg {
+      position: absolute;
+      right: -30px;
+      bottom: -40px;
+      width: 220px;
+      height: 220px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .music-card.flac-card .music-shape-bg { fill: var(--music-container); }
+    .music-card.mp3-card .music-shape-bg { fill: var(--music-container); }
+
+    .music-icon-box {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      display: grid;
+      place-items: center;
+    }
+
+    .music-icon-box svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .flac-card .music-icon-box svg { fill: var(--music-container); }
+    .flac-card .music-icon-box md-icon { color: var(--music-on-container); }
+
+    .mp3-card .music-icon-box svg { fill: var(--music-container); }
+    .mp3-card .music-icon-box md-icon { color: var(--music-on-container); }
+
+    .music-icon-box md-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 34px;
+    }
+
+    .music-copy h3 {
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+
+    .music-copy p {
+      margin: 0;
+      color: var(--md-sys-color-on-surface-variant);
+      max-width: 60ch;
+    }
+
+    .flac-notice {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .flac-notice a {
+      color: inherit;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    .music-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 200px;
+    }
+
+    .wallpaper-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .wallpaper-card p {
+      color: var(--md-sys-color-on-surface-variant);
+      margin: 0 0 24px;
+      font-size: 1rem;
+    }
+
+    /* Footer */
+    .footer {
+      width: min(1160px, 92%);
+      margin: 40px auto 0;
+      padding: 48px 0 64px;
+      border-top: 1px solid var(--md-sys-color-outline-variant);
+      display: grid;
+      grid-template-columns: 1.1fr 1.9fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .footer-brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--md-sys-color-primary);
+    }
+
+    .footer-brand b {
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .footer-brand p {
+      margin: 0;
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .footer-links h4 {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .footer-links a {
+      display: block;
+      text-decoration: none;
+      color: var(--md-sys-color-on-surface);
+      font-weight: 500;
+      font-size: 0.94rem;
+      margin-bottom: 8px;
+    }
+
+    .footer-links a:hover {
+      color: var(--md-sys-color-primary);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .docs-channel,
+      .product-card,
+      .wallpaper-grid,
+      .music-card,
+      .footer {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 110px;
+        text-align: center;
+      }
+
+      .cta, .platforms {
+        justify-content: center;
+      }
+
+      .docs-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .footer-links {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
 </head>
 <body>
-<main class="page">
-<header>
-  <div class="brand">PLAYER RECORD / PERSONAL DEVELOPMENT</div>
-  <div class="header-note">A personal log of earned progress</div>
-</header>
 
-<section class="intro">
-  <div>
-    <div class="level-current"><span>Current level</span><strong>LEVEL 01</strong></div>
-    <div class="kicker">Personal progression archive</div>
-    <h1>EHSAAN ULLAH<br>PERSONAL DEVELOPMENT</h1>
-    <p>A structured record of personal challenges, milestones, and standards. Each level represents a new stage of growth.</p>
-  </div>
-  <div class="overview">
-    <span>Progression record</span>
-    <strong>LEVEL <small>01 — 02</small></strong>
-  </div>
-</section>
-<section class="level-section" id="level-1">
+  <!-- Top Floating Bar -->
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="EHSAAN STUDIO">
+        <img class="brand-avatar" src="./assets/ehsaan-profile.jpeg" alt="Ehsaan Ullah">
+        <span>EHSAAN STUDIO</span>
+      </a>
 
-  <div class="level-heading">
-    <div class="level-number">01</div>
-    <div class="level-meta">
-      <div class="level-index">Stage 01 / Foundation</div>
-      <h2>Build the discipline.</h2>
-      <p>Establish the basics: finish your syllabus, take control of screen time, move daily, and improve your food habits.</p>
+      <nav class="nav" aria-label="Sections">
+        <a href="#top" class="active">Intro</a>
+        <a href="#docs">Docs</a>
+        <a href="#products">Products</a>
+        <a href="#wallpapers">Wallpapers</a>
+        <a href="#music">Music</a>
+      </nav>
+
+      <div class="actions">
+        <md-icon-button id="mode" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <md-icon id="mode-icon">light_mode</md-icon>
+        </md-icon-button>
+        <md-icon-button href="https://github.com/ehsaanullah0" target="_blank" aria-label="GitHub">
+          <svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+          </svg>
+        </md-icon-button>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <a class="version-chip" href="https://ehsaan.odoo.com/" target="_blank">
+            <md-icon>verified</md-icon>
+            <span>Tech &amp; Legal Expert Â· CS &amp; Law</span>
+          </a>
+          <h1>THE ULTIMATE <em>EHSAAN PROJECTS</em></h1>
+          <p class="lead">
+            Welcome to <strong>EHSAAN STUDIO</strong> â€” crafting precision open-source utilities, clean Material 3 Expressive interfaces, legal-tech insights, and curated digital collections.
+          </p>
+          <div class="cta">
+            <md-filled-button href="https://github.com/ehsaanullah0" target="_blank">
+              <md-icon slot="icon">code</md-icon>
+              GitHub Profile
+            </md-filled-button>
+            <md-filled-tonal-button href="https://ehsaan.odoo.com/" target="_blank">
+              <md-icon slot="icon">article</md-icon>
+              Visit Blog
+            </md-filled-tonal-button>
+            <md-outlined-button href="#products">
+              <md-icon slot="icon">apps</md-icon>
+              Explore Products
+            </md-outlined-button>
+          </div>
+          <p class="platforms">
+            <span><md-icon>gavel</md-icon>Legal &amp; Tech</span>
+            <span><md-icon>terminal</md-icon>Open Source</span>
+            <span><md-icon>palette</md-icon>Material 3 Expressive</span>
+          </p>
+        </div>
+
+        <div class="hero-art">
+          <div class="hero-shape-wrap">
+            <svg class="hero-shape-bg spin-shape" viewBox="0 0 1 1" aria-hidden="true">
+              <path d="M0.5000 0.0052C0.5256 0.0052 0.5512 0.0155 0.5700 0.0361C0.5949 0.0634 0.6335 0.0738 0.6688 0.0625C0.7219 0.0456 0.7781 0.0781 0.7900 0.1325C0.7979 0.1687 0.8262 0.1969 0.8623 0.2048C0.9168 0.2167 0.9492 0.2729 0.9323 0.3261C0.9211 0.3613 0.9314 0.3999 0.9588 0.4248C1.0000 0.4624 1.0000 0.5273 0.9588 0.5649C0.9314 0.5898 0.9211 0.6283 0.9323 0.6636C0.9492 0.7167 0.9168 0.7729 0.8623 0.7849C0.8262 0.7928 0.7979 0.8210 0.7900 0.8571C0.7781 0.9116 0.7219 0.9441 0.6688 0.9272C0.6335 0.9159 0.5949 0.9263 0.5700 0.9536C0.5324 0.9948 0.4676 0.9948 0.4300 0.9536C0.4051 0.9263 0.3665 0.9159 0.3312 0.9272C0.2781 0.9441 0.2219 0.9116 0.2100 0.8571C0.2021 0.8210 0.1738 0.7928 0.1377 0.7849C0.0832 0.7729 0.0508 0.7167 0.0677 0.6636C0.0789 0.6283 0.0686 0.5898 0.0412 0.5649C0.0000 0.5273 0.0000 0.4624 0.0412 0.4248C0.0686 0.3999 0.0789 0.3613 0.0677 0.3261C0.0508 0.2729 0.0832 0.2167 0.1377 0.2048C0.1738 0.1969 0.2021 0.1687 0.2100 0.1325C0.2219 0.0781 0.2781 0.0456 0.3312 0.0625C0.3665 0.0738 0.4051 0.0634 0.4300 0.0361C0.4488 0.0155 0.4744 0.0052 0.5000 0.0052Z"></path>
+            </svg>
+            <img class="hero-profile-img" src="./assets/ehsaan-profile.jpeg" alt="Ehsaan Ullah Profile">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personal Documentations Card (Exact pixelGram .channel style) -->
+    <section class="section" id="docs">
+      <div class="container">
+        <div class="docs-channel">
+          <div class="docs-art" aria-hidden="true">
+            <svg class="spin-shape" viewBox="0 0 1 1">
+              <path d="M0.5000 0.0052C0.5256 0.0052 0.5512 0.0155 0.5700 0.0361C0.5949 0.0634 0.6335 0.0738 0.6688 0.0625C0.7219 0.0456 0.7781 0.0781 0.7900 0.1325C0.7979 0.1687 0.8262 0.1969 0.8623 0.2048C0.9168 0.2167 0.9492 0.2729 0.9323 0.3261C0.9211 0.3613 0.9314 0.3999 0.9588 0.4248C1.0000 0.4624 1.0000 0.5273 0.9588 0.5649C0.9314 0.5898 0.9211 0.6283 0.9323 0.6636C0.9492 0.7167 0.9168 0.7729 0.8623 0.7849C0.8262 0.7928 0.7979 0.8210 0.7900 0.8571C0.7781 0.9116 0.7219 0.9441 0.6688 0.9272C0.6335 0.9159 0.5949 0.9263 0.5700 0.9536C0.5324 0.9948 0.4676 0.9948 0.4300 0.9536C0.4051 0.9263 0.3665 0.9159 0.3312 0.9272C0.2781 0.9441 0.2219 0.9116 0.2100 0.8571C0.2021 0.8210 0.1738 0.7928 0.1377 0.7849C0.0832 0.7729 0.0508 0.7167 0.0677 0.6636C0.0789 0.6283 0.0686 0.5898 0.0412 0.5649C0.0000 0.5273 0.0000 0.4624 0.0412 0.4248C0.0686 0.3999 0.0789 0.3613 0.0677 0.3261C0.0508 0.2729 0.0832 0.2167 0.1377 0.2048C0.1738 0.1969 0.2021 0.1687 0.2100 0.1325C0.2219 0.0781 0.2781 0.0456 0.3312 0.0625C0.3665 0.0738 0.4051 0.0634 0.4300 0.0361C0.4488 0.0155 0.4744 0.0052 0.5000 0.0052Z"></path>
+            </svg>
+            <md-icon>lock</md-icon>
+          </div>
+          <div class="docs-copy">
+            <h2>Personal Documentations</h2>
+            <p>this is restricted to authroise accesss due to sensitive documents</p>
+          </div>
+          <div class="docs-actions">
+            <md-filled-button href="https://jstrieb.github.io/link-lock/#eyJ2IjoiMC4wLjEiLCJlIjoiZituT1pkWVpBbi8vRm1Od1RMTFFGQWFnanBsTXU4NmhnSEwzWkNOU2dORm1PbnhQSEZ2RVRBY0Z6VFY5VlhxVmlrT29rZ2psZjJCR3ltRytqbnVuMkd6a0pkcz0iLCJoIjoidXN1ZGlhbCIsInMiOiJtMWUzRFozWFdTOWp6TVpCeWJrZFV3PT0iLCJpIjoiOFVJbTc1bUVVaUM0d09VZSJ9" target="_blank">
+              <md-icon slot="icon">verified_user</md-icon>
+              Verify your identity
+            </md-filled-button>
+            <md-outlined-button href="mailto:worsmon@proton.me">
+              <md-icon slot="icon">mail</md-icon>
+              Contact owner
+            </md-outlined-button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Screen Products Showcase (one at a time, starting with EhsaanPlay) -->
+    <div id="products" class="products-wrapper">
+
+      <!-- Product 1: EhsaanPlay -->
+      <section class="product-screen">
+        <div class="container">
+          <div class="product-card theme-play">
+            <div>
+              <span class="product-badge">
+                <md-icon>play_circle</md-icon>
+                Media &amp; Watchlist · Open Source
+              </span>
+              <h3>EhsaanPlay</h3>
+              <p class="product-desc">
+                A sleek watchlist and movie discovery companion built to track films, organize favorites, and explore curated cinema lists.
+              </p>
+              <ul class="feature-list">
+                <li><md-icon>check_circle</md-icon>Curated watchlist &amp; movie tracking experience</li>
+                <li><md-icon>check_circle</md-icon>Expressive Material 3 interface with smooth navigation</li>
+                <li><md-icon>check_circle</md-icon>Fast, lightweight, and open source on GitHub</li>
+              </ul>
+              <div class="cta">
+                <md-filled-button href="https://ehsaanplay.ai.studio" target="_blank">
+                  <md-icon slot="icon">open_in_new</md-icon>
+                  Open Web App
+                </md-filled-button>
+                <md-outlined-button href="https://github.com/ehsaanullah0/ehsaanplay" target="_blank">
+                  <md-icon slot="icon">code</md-icon>
+                  View on GitHub
+                </md-outlined-button>
+              </div>
+            </div>
+            <div class="product-visual" aria-hidden="true">
+              <svg class="spin-shape" viewBox="0 0 1 1">
+                <path d="M0.5000 0.0142C0.5365 0.0142 0.5730 0.0273 0.6019 0.0535C0.6313 0.0801 0.6700 0.0942 0.7096 0.0927C0.7876 0.0897 0.8551 0.1463 0.8657 0.2237C0.8711 0.2630 0.8916 0.2986 0.9230 0.3229C0.9847 0.3708 1.0000 0.4576 0.9584 0.5236C0.9372 0.5572 0.9301 0.5977 0.9385 0.6365C0.9550 0.7128 0.9109 0.7891 0.8366 0.8130C0.7988 0.8251 0.7673 0.8515 0.7488 0.8867C0.7124 0.9557 0.6296 0.9858 0.5573 0.9563C0.5206 0.9413 0.4794 0.9413 0.4427 0.9563C0.3704 0.9858 0.2876 0.9557 0.2512 0.8867C0.2327 0.8515 0.2012 0.8251 0.1634 0.8130C0.0891 0.7891 0.0450 0.7128 0.0615 0.6365C0.0699 0.5977 0.0628 0.5572 0.0416 0.5236C0.0000 0.4576 0.0153 0.3708 0.0770 0.3229C0.1084 0.2986 0.1289 0.2630 0.1343 0.2237C0.1449 0.1463 0.2124 0.0897 0.2904 0.0927C0.3300 0.0942 0.3687 0.0801 0.3981 0.0535C0.4270 0.0273 0.4635 0.0142 0.5000 0.0142Z"></path>
+              </svg>
+              <div class="product-icon-layer">
+                <img src="./assets/ehsaanplay.png" alt="EhsaanPlay Icon">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product 2: EhsaanQR -->
+      <section class="product-screen">
+        <div class="container">
+          <div class="product-card theme-qr">
+            <div>
+              <span class="product-badge">
+                <md-icon>qr_code_2</md-icon>
+                TypeScript Â· Open Source
+              </span>
+              <h3>EhsaanQR</h3>
+              <p class="product-desc">
+                A feature-rich, fast, and customizable QR code generator built with TypeScript for instant sharing, styling, and export.
+              </p>
+              <ul class="feature-list">
+                <li><md-icon>check_circle</md-icon>Instant QR generation for URLs, text, and profiles</li>
+                <li><md-icon>check_circle</md-icon>Custom colors, styles, and clean vector/image export</li>
+                <li><md-icon>check_circle</md-icon>Lightweight TypeScript architecture with zero bloat</li>
+              </ul>
+              <div class="cta">
+                <md-filled-button href="https://ehsaanqr.ai.studio" target="_blank">
+                  <md-icon slot="icon">open_in_new</md-icon>
+                  Open Web App
+                </md-filled-button>
+                <md-outlined-button href="https://github.com/ehsaanullah0/ehsaanqr" target="_blank">
+                  <md-icon slot="icon">code</md-icon>
+                  View on GitHub
+                </md-outlined-button>
+              </div>
+            </div>
+            <div class="product-visual" aria-hidden="true">
+              <svg class="spin-shape" viewBox="0 0 1 1">
+                <path d="M0.5000 0.0981C0.5048 0.0944 0.5097 0.0907 0.5145 0.0870C0.6276 0.0000 0.7877 0.0104 0.8887 0.1113C0.9896 0.2123 1.0000 0.3724 0.9130 0.4855C0.9093 0.4903 0.9056 0.4952 0.9019 0.5000C0.9056 0.5048 0.9093 0.5097 0.9130 0.5145C1.0000 0.6276 0.9896 0.7877 0.8887 0.8887C0.7877 0.9896 0.6276 1.0000 0.5145 0.9130C0.5097 0.9093 0.5048 0.9056 0.5000 0.9019C0.4952 0.9056 0.4903 0.9093 0.4855 0.9130C0.3724 1.0000 0.2123 0.9896 0.1113 0.8887C0.0104 0.7877 0.0000 0.6276 0.0870 0.5145C0.0907 0.5097 0.0944 0.5048 0.0981 0.5000C0.0944 0.4952 0.0907 0.4903 0.0870 0.4855C0.0000 0.3724 0.0104 0.2123 0.1113 0.1113C0.2123 0.0104 0.3724 0.0000 0.4855 0.0870C0.4903 0.0907 0.4952 0.0944 0.5000 0.0981Z"></path>
+              </svg>
+              <div class="product-icon-layer">
+                <img src="./assets/ehsaanqr.png" alt="EhsaanQR Icon">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product 3: EhsaanFlow -->
+      <section class="product-screen">
+        <div class="container">
+          <div class="product-card theme-flow">
+            <div>
+              <span class="product-badge">
+                <md-icon>task_alt</md-icon>
+                TypeScript Â· Productivity
+              </span>
+              <h3>EhsaanFlow</h3>
+              <p class="product-desc">
+                A streamlined project management and task organizer tool built with TypeScript to keep workflows structured and focused.
+              </p>
+              <ul class="feature-list">
+                <li><md-icon>check_circle</md-icon>Organize tasks, milestones, and daily priorities</li>
+                <li><md-icon>check_circle</md-icon>Clean, distraction-free Material-inspired interface</li>
+                <li><md-icon>check_circle</md-icon>Built for speed and clarity in personal &amp; team projects</li>
+              </ul>
+              <div class="cta">
+                <md-filled-button href="https://ehsaanflow.ai.studio" target="_blank">
+                  <md-icon slot="icon">open_in_new</md-icon>
+                  Open Web App
+                </md-filled-button>
+                <md-outlined-button href="https://github.com/ehsaanullah0/ehsaanflow" target="_blank">
+                  <md-icon slot="icon">code</md-icon>
+                  View on GitHub
+                </md-outlined-button>
+              </div>
+            </div>
+            <div class="product-visual" aria-hidden="true">
+              <svg class="spin-shape" viewBox="0 0 1 1">
+                <path d="M0.9969 0.5000C0.9969 0.5179 0.9907 0.5359 0.9783 0.5504C0.9530 0.5801 0.9277 0.6098 0.9024 0.6395C0.8918 0.6519 0.8854 0.6674 0.8841 0.6837C0.8810 0.7226 0.8779 0.7615 0.8748 0.8004C0.8718 0.8384 0.8415 0.8687 0.8035 0.8717C0.7646 0.8748 0.7257 0.8779 0.6868 0.8810C0.6705 0.8823 0.6550 0.8887 0.6426 0.8993C0.6129 0.9246 0.5832 0.9499 0.5535 0.9752C0.5245 1.0000 0.4817 1.0000 0.4527 0.9752C0.4230 0.9499 0.3933 0.9246 0.3636 0.8993C0.3511 0.8887 0.3357 0.8823 0.3194 0.8810C0.2805 0.8779 0.2416 0.8748 0.2027 0.8717C0.1646 0.8687 0.1344 0.8384 0.1314 0.8004C0.1283 0.7615 0.1252 0.7226 0.1221 0.6837C0.1208 0.6674 0.1144 0.6519 0.1038 0.6395C0.0785 0.6098 0.0532 0.5801 0.0279 0.5504C0.0031 0.5214 0.0031 0.4786 0.0279 0.4496C0.0532 0.4199 0.0785 0.3902 0.1038 0.3605C0.1144 0.3481 0.1208 0.3326 0.1221 0.3163C0.1252 0.2774 0.1283 0.2385 0.1314 0.1996C0.1344 0.1616 0.1646 0.1313 0.2027 0.1283C0.2416 0.1252 0.2805 0.1221 0.3194 0.1190C0.3357 0.1177 0.3511 0.1113 0.3636 0.1007C0.3933 0.0754 0.4230 0.0501 0.4527 0.0248C0.4817 0.0000 0.5245 0.0000 0.5535 0.0248C0.5832 0.0501 0.6129 0.0754 0.6426 0.1007C0.6550 0.1113 0.6705 0.1177 0.6868 0.1190C0.7257 0.1221 0.7646 0.1252 0.8035 0.1283C0.8415 0.1313 0.8718 0.1616 0.8748 0.1996C0.8779 0.2385 0.8810 0.2774 0.8841 0.3163C0.8854 0.3326 0.8918 0.3481 0.9024 0.3605C0.9277 0.3902 0.9530 0.4199 0.9783 0.4496C0.9907 0.4641 0.9969 0.4821 0.9969 0.5000Z"></path>
+              </svg>
+              <div class="product-icon-layer">
+                <img src="./assets/ehsaanflow-clean.png" alt="EhsaanFlow Icon">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product 4: EhsaanCompress -->
+      <section class="product-screen">
+        <div class="container">
+          <div class="product-card theme-compress">
+            <div>
+              <span class="product-badge">
+                <md-icon>compress</md-icon>
+                Image Utility Â· KB-Targeted
+              </span>
+              <h3>EhsaanCompress</h3>
+              <p class="product-desc">
+                A precision image compression utility designed for strict KB-restricted uploads (government portals, forms, and web) with live quality preview.
+              </p>
+              <ul class="feature-list">
+                <li><md-icon>check_circle</md-icon>Target exact file sizes in KB for strict portal uploads</li>
+                <li><md-icon>check_circle</md-icon>Real-time quality &amp; size preview before saving</li>
+                <li><md-icon>check_circle</md-icon>Fast, private, and effortless image optimization</li>
+              </ul>
+              <div class="cta">
+                <md-filled-button href="https://ehsaancompress.ai.studio" target="_blank">
+                  <md-icon slot="icon">open_in_new</md-icon>
+                  Open Web App
+                </md-filled-button>
+                <md-outlined-button href="https://github.com/ehsaanullah0/ehsaancompress" target="_blank">
+                  <md-icon slot="icon">code</md-icon>
+                  View on GitHub
+                </md-outlined-button>
+              </div>
+            </div>
+            <div class="product-visual" aria-hidden="true">
+              <svg class="spin-shape" viewBox="0 0 1 1">
+                <path d="M0.4995 1.0000C0.4914 1.0000 0.4833 0.9995 0.4752 0.9987C0.4356 0.9946 0.3976 0.9772 0.3216 0.9424C0.2600 0.9142 0.1984 0.8859 0.1368 0.8577C0.0527 0.8191 0.0042 0.7298 0.0175 0.6383C0.0314 0.5436 0.0452 0.4489 0.0590 0.3542C0.0680 0.2928 0.1015 0.2378 0.1519 0.2017C0.2273 0.1476 0.3027 0.0936 0.3781 0.0396C0.4140 0.0138 0.4572 0.0000 0.5014 0.0001C0.5456 0.0002 0.5887 0.0141 0.6245 0.0400C0.6997 0.0944 0.7749 0.1487 0.8501 0.2030C0.9004 0.2393 0.9337 0.2945 0.9424 0.3559C0.9559 0.4506 0.9693 0.5454 0.9828 0.6402C0.9958 0.7317 0.9469 0.8209 0.8627 0.8591C0.8010 0.8871 0.7393 0.9151 0.6775 0.9431C0.6014 0.9776 0.5634 0.9949 0.5238 0.9988C0.5157 0.9996 0.5076 1.0000 0.4995 1.0000Z"></path>
+              </svg>
+              <div class="product-icon-layer">
+                <img src="./assets/ehsaancompress-logo.png" alt="EhsaanCompress Icon">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
     </div>
-  </div>
-  <div class="mission-title"><h3>Level objectives</h3><span>FOUR CORE OBJECTIVES</span></div>
-  <div class="mission-list">
-    <label class="mission"><span class="mission-no"></span><span><span class="mission-name">Complete at least one full-syllabus marathon</span><span class="mission-detail">Cover every chapter in every subject.</span></span></label>
-    <label class="mission"><span class="mission-no"></span><span><span class="mission-name">Limit screen time to a maximum of 2 hours</span><span class="mission-detail">Maintain the limit for 7 consecutive days.</span></span></label>
-    <label class="mission"><span class="mission-no"></span><span><span class="mission-name">Maintain an exercise streak</span><span class="mission-detail">Exercise every day for 7 consecutive days.</span></span></label>
-    <label class="mission"><span class="mission-no"></span><span><span class="mission-name">Avoid fast food and snacks</span><span class="mission-detail">Stay consistent for one full week.</span></span></label>
-  </div>
-</section>
 
-<section class="level-section level-two" id="level-2">
-  <div class="level-heading">
-    <div class="level-number">02</div>
-    <div class="level-meta">
-      <div class="level-index">Stage 02 / Consistency</div>
-      <h2>Raise your standard.</h2>
-      <p>Push beyond the foundation with regular exam practice, stricter screen limits, strength, and more intentional habits.</p>
+    <!-- Wallpaper Section (2 Grid Cards: Mobile & Desktop) -->
+    <section class="section" id="wallpapers">
+      <div class="container">
+        <h2 class="section-title">Wallpapers Collection</h2>
+        <p class="section-lead">
+          Curated high-resolution wallpapers for both mobile and desktop screens, hosted on Ehsaan's digital library.
+        </p>
 
+        <div class="wallpaper-grid">
+          <article class="wallpaper-card wp-mobile">
+            <svg class="wallpaper-shape-bg spin-shape" viewBox="0 0 1 1" aria-hidden="true">
+              <path d="M0.5000 0.0142C0.5365 0.0142 0.5730 0.0273 0.6019 0.0535C0.6313 0.0801 0.6700 0.0942 0.7096 0.0927C0.7876 0.0897 0.8551 0.1463 0.8657 0.2237C0.8711 0.2630 0.8916 0.2986 0.9230 0.3229C0.9847 0.3708 1.0000 0.4576 0.9584 0.5236C0.9372 0.5572 0.9301 0.5977 0.9385 0.6365C0.9550 0.7128 0.9109 0.7891 0.8366 0.8130C0.7988 0.8251 0.7673 0.8515 0.7488 0.8867C0.7124 0.9557 0.6296 0.9858 0.5573 0.9563C0.5206 0.9413 0.4794 0.9413 0.4427 0.9563C0.3704 0.9858 0.2876 0.9557 0.2512 0.8867C0.2327 0.8515 0.2012 0.8251 0.1634 0.8130C0.0891 0.7891 0.0450 0.7128 0.0615 0.6365C0.0699 0.5977 0.0628 0.5572 0.0416 0.5236C0.0000 0.4576 0.0153 0.3708 0.0770 0.3229C0.1084 0.2986 0.1289 0.2630 0.1343 0.2237C0.1449 0.1463 0.2124 0.0897 0.2904 0.0927C0.3300 0.0942 0.3687 0.0801 0.3981 0.0535C0.4270 0.0273 0.4635 0.0142 0.5000 0.0142Z"></path>
+            </svg>
+            <div>
+              <div class="wallpaper-icon-box">
+                <svg class="spin-shape" viewBox="0 0 1 1" aria-hidden="true">
+                  <path d="M0.5000 0.0981C0.5048 0.0944 0.5097 0.0907 0.5145 0.0870C0.6276 0.0000 0.7877 0.0104 0.8887 0.1113C0.9896 0.2123 1.0000 0.3724 0.9130 0.4855C0.9093 0.4903 0.9056 0.4952 0.9019 0.5000C0.9056 0.5048 0.9093 0.5097 0.9130 0.5145C1.0000 0.6276 0.9896 0.7877 0.8887 0.8887C0.7877 0.9896 0.6276 1.0000 0.5145 0.9130C0.5097 0.9093 0.5048 0.9056 0.5000 0.9019C0.4952 0.9056 0.4903 0.9093 0.4855 0.9130C0.3724 1.0000 0.2123 0.9896 0.1113 0.8887C0.0104 0.7877 0.0000 0.6276 0.0870 0.5145C0.0907 0.5097 0.0944 0.5048 0.0981 0.5000C0.0944 0.4952 0.0907 0.4903 0.0870 0.4855C0.0000 0.3724 0.0104 0.2123 0.1113 0.1113C0.2123 0.0104 0.3724 0.0000 0.4855 0.0870C0.4903 0.0907 0.4952 0.0944 0.5000 0.0981Z"></path>
+                </svg>
+                <md-icon>smartphone</md-icon>
+              </div>
+              <h3>Mobile Wallpapers</h3>
+              <p>Over 3,000+ curated vertical wallpapers (BWCbyehsaan &amp; albums) tailored for AMOLED and modern smartphone displays.</p>
+            </div>
+            <div>
+              <md-filled-button href="https://ehsaan.odoo.com" target="_blank">
+                <md-icon slot="icon">download</md-icon>
+                Browse Mobile
+              </md-filled-button>
+            </div>
+          </article>
+
+          <article class="wallpaper-card wp-desktop">
+            <svg class="wallpaper-shape-bg spin-shape" viewBox="0 0 1 1" aria-hidden="true">
+              <path d="M0.9969 0.5000C0.9969 0.5179 0.9907 0.5359 0.9783 0.5504C0.9530 0.5801 0.9277 0.6098 0.9024 0.6395C0.8918 0.6519 0.8854 0.6674 0.8841 0.6837C0.8810 0.7226 0.8779 0.7615 0.8748 0.8004C0.8718 0.8384 0.8415 0.8687 0.8035 0.8717C0.7646 0.8748 0.7257 0.8779 0.6868 0.8810C0.6705 0.8823 0.6550 0.8887 0.6426 0.8993C0.6129 0.9246 0.5832 0.9499 0.5535 0.9752C0.5245 1.0000 0.4817 1.0000 0.4527 0.9752C0.4230 0.9499 0.3933 0.9246 0.3636 0.8993C0.3511 0.8887 0.3357 0.8823 0.3194 0.8810C0.2805 0.8779 0.2416 0.8748 0.2027 0.8717C0.1646 0.8687 0.1344 0.8384 0.1314 0.8004C0.1283 0.7615 0.1252 0.7226 0.1221 0.6837C0.1208 0.6674 0.1144 0.6519 0.1038 0.6395C0.0785 0.6098 0.0532 0.5801 0.0279 0.5504C0.0031 0.5214 0.0031 0.4786 0.0279 0.4496C0.0532 0.4199 0.0785 0.3902 0.1038 0.3605C0.1144 0.3481 0.1208 0.3326 0.1221 0.3163C0.1252 0.2774 0.1283 0.2385 0.1314 0.1996C0.1344 0.1616 0.1646 0.1313 0.2027 0.1283C0.2416 0.1252 0.2805 0.1221 0.3194 0.1190C0.3357 0.1177 0.3511 0.1113 0.3636 0.1007C0.3933 0.0754 0.4230 0.0501 0.4527 0.0248C0.4817 0.0000 0.5245 0.0000 0.5535 0.0248C0.5832 0.0501 0.6129 0.0754 0.6426 0.1007C0.6550 0.1113 0.6705 0.1177 0.6868 0.1190C0.7257 0.1221 0.7646 0.1252 0.8035 0.1283C0.8415 0.1313 0.8718 0.1616 0.8748 0.1996C0.8779 0.2385 0.8810 0.2774 0.8841 0.3163C0.8854 0.3326 0.8918 0.3481 0.9024 0.3605C0.9277 0.3902 0.9530 0.4199 0.9783 0.4496C0.9907 0.4641 0.9969 0.4821 0.9969 0.5000Z"></path>
+            </svg>
+            <div>
+              <div class="wallpaper-icon-box">
+                <svg class="spin-shape" viewBox="0 0 1 1" aria-hidden="true">
+                  <path d="M0.4995 1.0000C0.4914 1.0000 0.4833 0.9995 0.4752 0.9987C0.4356 0.9946 0.3976 0.9772 0.3216 0.9424C0.2600 0.9142 0.1984 0.8859 0.1368 0.8577C0.0527 0.8191 0.0042 0.7298 0.0175 0.6383C0.0314 0.5436 0.0452 0.4489 0.0590 0.3542C0.0680 0.2928 0.1015 0.2378 0.1519 0.2017C0.2273 0.1476 0.3027 0.0936 0.3781 0.0396C0.4140 0.0138 0.4572 0.0000 0.5014 0.0001C0.5456 0.0002 0.5887 0.0141 0.6245 0.0400C0.6997 0.0944 0.7749 0.1487 0.8501 0.2030C0.9004 0.2393 0.9337 0.2945 0.9424 0.3559C0.9559 0.4506 0.9693 0.5454 0.9828 0.6402C0.9958 0.7317 0.9469 0.8209 0.8627 0.8591C0.8010 0.8871 0.7393 0.9151 0.6775 0.9431C0.6014 0.9776 0.5634 0.9949 0.5238 0.9988C0.5157 0.9996 0.5076 1.0000 0.4995 1.0000Z"></path>
+                </svg>
+                <md-icon>desktop_windows</md-icon>
+              </div>
+              <h3>Desktop Wallpapers</h3>
+              <p>Crisp 4K &amp; ultrawide desktop backgrounds designed to pair with Material You and dynamic wallpaper theming.</p>
+            </div>
+            <div>
+              <md-filled-tonal-button href="https://ehsaan.odoo.com" target="_blank">
+                <md-icon slot="icon">download</md-icon>
+                Browse Desktop
+              </md-filled-tonal-button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Music Collection Section (2 Full-Width Cards) -->
+    <section class="section" id="music">
+      <div class="container">
+        <h2 class="section-title">Music Collection</h2>
+        <p class="section-lead">
+          Lossless FLAC and universal MP3 audio libraries curated for audiophiles and everyday listening.
+        </p>
+
+        <div class="music-stack">
+          <!-- Full-Width FLAC Card -->
+          <article class="music-card flac-card">
+            <svg class="music-shape-bg spin-shape" viewBox="0 0 1 1" aria-hidden="true">
+              <path d="M0.5000 0.0052C0.5256 0.0052 0.5512 0.0155 0.5700 0.0361C0.5949 0.0634 0.6335 0.0738 0.6688 0.0625C0.7219 0.0456 0.7781 0.0781 0.7900 0.1325C0.7979 0.1687 0.8262 0.1969 0.8623 0.2048C0.9168 0.2167 0.9492 0.2729 0.9323 0.3261C0.9211 0.3613 0.9314 0.3999 0.9588 0.4248C1.0000 0.4624 1.0000 0.5273 0.9588 0.5649C0.9314 0.5898 0.9211 0.6283 0.9323 0.6636C0.9492 0.7167 0.9168 0.7729 0.8623 0.7849C0.8262 0.7928 0.7979 0.8210 0.7900 0.8571C0.7781 0.9116 0.7219 0.9441 0.6688 0.9272C0.6335 0.9159 0.5949 0.9263 0.5700 0.9536C0.5324 0.9948 0.4676 0.9948 0.4300 0.9536C0.4051 0.9263 0.3665 0.9159 0.3312 0.9272C0.2781 0.9441 0.2219 0.9116 0.2100 0.8571C0.2021 0.8210 0.1738 0.7928 0.1377 0.7849C0.0832 0.7729 0.0508 0.7167 0.0677 0.6636C0.0789 0.6283 0.0686 0.5898 0.0412 0.5649C0.0000 0.5273 0.0000 0.4624 0.0412 0.4248C0.0686 0.3999 0.0789 0.3613 0.0677 0.3261C0.0508 0.2729 0.0832 0.2167 0.1377 0.2048C0.1738 0.1969 0.2021 0.1687 0.2100 0.1325C0.2219 0.0781 0.2781 0.0456 0.3312 0.0625C0.3665 0.0738 0.4051 0.0634 0.4300 0.0361C0.4488 0.0155 0.4744 0.0052 0.5000 0.0052Z"></path>
+            </svg>
+            <div class="music-icon-box">
+              <svg class="spin-shape" viewBox="0 0 1 1" aria-hidden="true">
+                <path d="M0.5000 0.0142C0.5365 0.0142 0.5730 0.0273 0.6019 0.0535C0.6313 0.0801 0.6700 0.0942 0.7096 0.0927C0.7876 0.0897 0.8551 0.1463 0.8657 0.2237C0.8711 0.2630 0.8916 0.2986 0.9230 0.3229C0.9847 0.3708 1.0000 0.4576 0.9584 0.5236C0.9372 0.5572 0.9301 0.5977 0.9385 0.6365C0.9550 0.7128 0.9109 0.7891 0.8366 0.8130C0.7988 0.8251 0.7673 0.8515 0.7488 0.8867C0.7124 0.9557 0.6296 0.9858 0.5573 0.9563C0.5206 0.9413 0.4794 0.9413 0.4427 0.9563C0.3704 0.9858 0.2876 0.9557 0.2512 0.8867C0.2327 0.8515 0.2012 0.8251 0.1634 0.8130C0.0891 0.7891 0.0450 0.7128 0.0615 0.6365C0.0699 0.5977 0.0628 0.5572 0.0416 0.5236C0.0000 0.4576 0.0153 0.3708 0.0770 0.3229C0.1084 0.2986 0.1289 0.2630 0.1343 0.2237C0.1449 0.1463 0.2124 0.0897 0.2904 0.0927C0.3300 0.0942 0.3687 0.0801 0.3981 0.0535C0.4270 0.0273 0.4635 0.0142 0.5000 0.0142Z"></path>
+              </svg>
+              <md-icon>high_quality</md-icon>
+            </div>
+            <div class="music-copy">
+              <h3>FLAC Lossless Audio</h3>
+              <p>Studio-grade lossless FLAC tracks preserved in original quality.</p>
+              <div class="flac-notice">
+                <md-icon>info</md-icon>
+                <span>FLAC audio does not play on every media player â€” download <a href="https://github.com/PixelPlayerHQ/PixelPlayer" target="_blank">PixelPlayer</a> for a better experience.</span>
+              </div>
+            </div>
+            <div class="music-actions">
+              <md-filled-button href="https://drive.google.com/drive/folders/1APnLop1vmGd6IV2YZNYxn3FLWFFxGJcw?usp=sharing" target="_blank">
+                <md-icon slot="icon">folder_open</md-icon>
+                Open FLAC Drive
+              </md-filled-button>
+              <md-outlined-button href="https://github.com/PixelPlayerHQ/PixelPlayer" target="_blank">
+                <md-icon slot="icon">download</md-icon>
+                Get PixelPlayer
+              </md-outlined-button>
+            </div>
+          </article>
+
+          <!-- Full-Width MP3 Card -->
+          <article class="music-card mp3-card">
+            <svg class="music-shape-bg spin-shape" viewBox="0 0 1 1" aria-hidden="true">
+              <path d="M0.9969 0.5000C0.9969 0.5179 0.9907 0.5359 0.9783 0.5504C0.9530 0.5801 0.9277 0.6098 0.9024 0.6395C0.8918 0.6519 0.8854 0.6674 0.8841 0.6837C0.8810 0.7226 0.8779 0.7615 0.8748 0.8004C0.8718 0.8384 0.8415 0.8687 0.8035 0.8717C0.7646 0.8748 0.7257 0.8779 0.6868 0.8810C0.6705 0.8823 0.6550 0.8887 0.6426 0.8993C0.6129 0.9246 0.5832 0.9499 0.5535 0.9752C0.5245 1.0000 0.4817 1.0000 0.4527 0.9752C0.4230 0.9499 0.3933 0.9246 0.3636 0.8993C0.3511 0.8887 0.3357 0.8823 0.3194 0.8810C0.2805 0.8779 0.2416 0.8748 0.2027 0.8717C0.1646 0.8687 0.1344 0.8384 0.1314 0.8004C0.1283 0.7615 0.1252 0.7226 0.1221 0.6837C0.1208 0.6674 0.1144 0.6519 0.1038 0.6395C0.0785 0.6098 0.0532 0.5801 0.0279 0.5504C0.0031 0.5214 0.0031 0.4786 0.0279 0.4496C0.0532 0.4199 0.0785 0.3902 0.1038 0.3605C0.1144 0.3481 0.1208 0.3326 0.1221 0.3163C0.1252 0.2774 0.1283 0.2385 0.1314 0.1996C0.1344 0.1616 0.1646 0.1313 0.2027 0.1283C0.2416 0.1252 0.2805 0.1221 0.3194 0.1190C0.3357 0.1177 0.3511 0.1113 0.3636 0.1007C0.3933 0.0754 0.4230 0.0501 0.4527 0.0248C0.4817 0.0000 0.5245 0.0000 0.5535 0.0248C0.5832 0.0501 0.6129 0.0754 0.6426 0.1007C0.6550 0.1113 0.6705 0.1177 0.6868 0.1190C0.7257 0.1221 0.7646 0.1252 0.8035 0.1283C0.8415 0.1313 0.8718 0.1616 0.8748 0.1996C0.8779 0.2385 0.8810 0.2774 0.8841 0.3163C0.8854 0.3326 0.8918 0.3481 0.9024 0.3605C0.9277 0.3902 0.9530 0.4199 0.9783 0.4496C0.9907 0.4641 0.9969 0.4821 0.9969 0.5000Z"></path>
+            </svg>
+            <div class="music-icon-box">
+              <svg class="spin-shape" viewBox="0 0 1 1" aria-hidden="true">
+                <path d="M0.4995 1.0000C0.4914 1.0000 0.4833 0.9995 0.4752 0.9987C0.4356 0.9946 0.3976 0.9772 0.3216 0.9424C0.2600 0.9142 0.1984 0.8859 0.1368 0.8577C0.0527 0.8191 0.0042 0.7298 0.0175 0.6383C0.0314 0.5436 0.0452 0.4489 0.0590 0.3542C0.0680 0.2928 0.1015 0.2378 0.1519 0.2017C0.2273 0.1476 0.3027 0.0936 0.3781 0.0396C0.4140 0.0138 0.4572 0.0000 0.5014 0.0001C0.5456 0.0002 0.5887 0.0141 0.6245 0.0400C0.6997 0.0944 0.7749 0.1487 0.8501 0.2030C0.9004 0.2393 0.9337 0.2945 0.9424 0.3559C0.9559 0.4506 0.9693 0.5454 0.9828 0.6402C0.9958 0.7317 0.9469 0.8209 0.8627 0.8591C0.8010 0.8871 0.7393 0.9151 0.6775 0.9431C0.6014 0.9776 0.5634 0.9949 0.5238 0.9988C0.5157 0.9996 0.5076 1.0000 0.4995 1.0000Z"></path>
+              </svg>
+              <md-icon>music_note</md-icon>
+            </div>
+            <div class="music-copy">
+              <h3>MP3 Audio Collection</h3>
+              <p>Lightweight, universally compatible MP3 tracks ready to play on any phone, desktop, or car stereo.</p>
+            </div>
+            <div class="music-actions">
+              <md-filled-tonal-button href="https://drive.google.com/drive/folders/1FH-slae2mIa9N2_1xW_7Ag3_WXxxr_Yh?usp=sharing" target="_blank">
+                <md-icon slot="icon">folder_open</md-icon>
+                Open MP3 Drive
+              </md-filled-tonal-button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Footer -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <img src="./assets/ehsaan-profile.jpeg" alt="Ehsaan Ullah">
+      <div>
+        <b>EHSAAN STUDIO</b>
+        <p>Built by Ehsaan Ullah Â· Tech &amp; Legal Expert. Inspired by Material 3 Expressive.</p>
+      </div>
     </div>
-  </div>
-  <div class="mission-title"><h3>Level objectives</h3><span>FOUR CORE OBJECTIVES</span></div>
-  <div class="mission-list">
-    <label class="mission"><span class="mission-no"></span><span><span class="mission-name">Solve one complete question paper every week</span><span class="mission-detail">Finish a full paper each week and review your mistakes.</span></span></label>
-    <label class="mission"><span class="mission-no"></span><span><span class="mission-name">Reduce screen time to 1 hour</span><span class="mission-detail">Stay within the limit throughout the week.</span></span></label>
-    <label class="mission"><span class="mission-no"></span><span><span class="mission-name">Hold a plank for 30 seconds</span><span class="mission-detail">Complete a 30-second plank each day for one week.</span></span></label>
-    <label class="mission"><span class="mission-no"></span><span><span class="mission-name">Avoid unnecessary food intake</span><span class="mission-detail">Be intentional about what and when you eat.</span></span></label>
-  </div>
-</section>
 
-<div class="end-note"><span>EHSAAN ULLAH · PERSONAL DEVELOPMENT RECORD</span><span>LEVEL 01 / LEVEL 02</span></div>
-</main>
-<script>
-const KEY='personal-level-record-v3';
-const fields=[...document.querySelectorAll('textarea')];
-try{
-  const saved=JSON.parse(localStorage.getItem(KEY)||'{}');
-  fields.forEach((field,index)=>field.value=(saved.notes||[])[index]||'');
-}catch(e){}
-fields.forEach(field=>field.addEventListener('input',()=>{
-  try{localStorage.setItem(KEY,JSON.stringify({notes:fields.map(item=>item.value)}));}catch(e){}
-}));
-</script>
+    <div class="footer-links">
+      <div>
+        <h4>Products</h4>
+        <a href="https://github.com/ehsaanullah0/ehsaanplay" target="_blank">EhsaanPlay</a>
+        <a href="https://github.com/ehsaanullah0/ehsaanqr" target="_blank">EhsaanQR</a>
+        <a href="https://github.com/ehsaanullah0/ehsaanflow" target="_blank">EhsaanFlow</a>
+        <a href="https://github.com/ehsaanullah0/ehsaancompress" target="_blank">EhsaanCompress</a>
+      </div>
+      <div>
+        <h4>Subsidiaries</h4>
+        <a href="https://ehsaan.odoo.com/" target="_blank">Ehsaan Blog</a>
+        <a href="https://ehsaan.odoo.com/" target="_blank">Wallpapers Library</a>
+        <a href="https://github.com/ehsaanullah0" target="_blank">GitHub Profile</a>
+        <a href="mailto:worsmon@proton.me">worsmon@proton.me</a>
+      </div>
+      <div>
+        <h4>Design</h4>
+        <a href="https://m3.material.io/" target="_blank">Material 3 Expressive</a>
+        <a href="https://github.com/material-components/material-web" target="_blank">Material Web</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Light & Dark Theme Toggle
+    const html = document.documentElement;
+    const modeBtn = document.getElementById('mode');
+    const modeIcon = document.getElementById('mode-icon');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(isDark) {
+      html.setAttribute('data-dark', isDark ? 'true' : 'false');
+      modeIcon.textContent = isDark ? 'dark_mode' : 'light_mode';
+      if (themeMeta) {
+        themeMeta.setAttribute('content', isDark ? '#12140e' : '#f9faef');
+      }
+      localStorage.setItem('ehsaan-theme-dark', isDark ? 'true' : 'false');
+    }
+
+    const saved = localStorage.getItem('ehsaan-theme-dark');
+    if (saved !== null) {
+      applyTheme(saved === 'true');
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      applyTheme(true);
+    }
+
+    modeBtn.addEventListener('click', () => {
+      const isDark = html.getAttribute('data-dark') === 'true';
+      applyTheme(!isDark);
+    });
+
+    // Bounce effect on every button click
+    document.querySelectorAll('md-filled-button, md-filled-tonal-button, md-outlined-button, md-icon-button, .nav a').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.remove('is-bouncing');
+        void btn.offsetWidth;
+        btn.classList.add('is-bouncing');
+      });
+    });
+
+    // Active nav link highlight on scroll
+    const navLinks = document.querySelectorAll('.nav a');
+    const sections = ['top', 'docs', 'products', 'wallpapers', 'music'].map(id => document.getElementById(id));
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY + 180;
+      let current = 'top';
+      for (const sec of sections) {
+        if (sec && sec.offsetTop <= scrollY) {
+          current = sec.id;
+        }
+      }
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    }, { passive: true });
+  </script>
 </body>
 </html>
