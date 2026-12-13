@@ -1826,7 +1826,7 @@
     }
 
     /* Small Wavy Circular Mouse Cursor (Desktop) */
-    @media (pointer: fine) {
+    @media (hover: hover) {
       body, a, button, md-filled-button, md-filled-tonal-button, md-outlined-button, md-icon-button {
         cursor: none !important;
       }
@@ -1852,7 +1852,7 @@
         animation: spinSlow 6s linear infinite;
       }
     }
-    @media (pointer: coarse) {
+    @media (hover: none) {
       #wavy-cursor { display: none !important; }
     }
   </style>
@@ -2577,7 +2577,7 @@
     applyPaletteAndAmoled();
     // Wavy Circular Cursor
     const wc = document.getElementById('wavy-cursor');
-    if (wc && window.matchMedia('(pointer: fine)').matches) {
+    if (wc) {
       window.addEventListener('mousemove', (e) => {
         wc.classList.add('active');
         wc.style.left = e.clientX + 'px';
