@@ -1827,7 +1827,7 @@
 
     /* Small Wavy Circular Mouse Cursor (Desktop) */
     @media (hover: hover) {
-      body, a, button, md-filled-button, md-filled-tonal-button, md-outlined-button, md-icon-button {
+      body.has-wavy-cursor, body.has-wavy-cursor a, body.has-wavy-cursor button, body.has-wavy-cursor md-filled-button, body.has-wavy-cursor md-filled-tonal-button, body.has-wavy-cursor md-outlined-button, body.has-wavy-cursor md-icon-button {
         cursor: none !important;
       }
       #wavy-cursor {
@@ -2578,11 +2578,15 @@
     // Wavy Circular Cursor
     const wc = document.getElementById('wavy-cursor');
     if (wc) {
-      window.addEventListener('mousemove', (e) => {
+      const moveCursor = (e) => {
+        document.body.classList.add('has-wavy-cursor');
         wc.classList.add('active');
+        wc.style.opacity = '1';
         wc.style.left = e.clientX + 'px';
         wc.style.top = e.clientY + 'px';
-      });
+      };
+      window.addEventListener('pointermove', moveCursor, { passive: true });
+      window.addEventListener('mousemove', moveCursor, { passive: true });
       document.addEventListener('mouseleave', () => wc.classList.remove('active'));
       document.querySelectorAll('a, button, md-filled-button, md-filled-tonal-button, md-outlined-button, md-icon-button').forEach(el => {
         el.addEventListener('mouseenter', () => wc.classList.add('hovering'));
