@@ -1,25 +1,10 @@
-<p align="center">
-  
-[<img width="1348" height="545" alt="{740339F9-ADCA-45E0-8826-8419F86CBF67}" src="https://github.com/user-attachments/assets/dcf92bf1-29a3-4d53-8b91-e3f733a0a6d3" />](https://ehsaanullah0.github.io/ehsaanplay/)
-</p>
-
-<div align="center">
-
-# ✦ Personal Website · Portfolio · Creative Space
-### this repo is private and does not contains any project so do not fork this repositery..
-<p>
-  <strong>A little corner of the internet built by Ehsaan ULLAH.</strong><br>
-  Projects, experiments, useful discoveries, random ideas & things worth keeping.
-</p>
-
-# THE HUB OF ALL EXPERIMENTS
-[<img width="400" height="75" alt="707387561-76f72af3-f7e7-427b-803b-1c0e46a1f831-removebg-preview" src="https://github.com/user-attachments/assets/dcfb4006-0954-43cb-a4fa-7eeb624a9f58" />](https://ehsaan.odoo.com)
-
-</div>
-
-<br>
-
-
-<p align="center">
-  <sub>Built with curiosity, too many tabs, and the occasional “let's see what happens.”</sub>
-</p>
+<img width="1174" height="504" alt="image" src="https://github.com/user-attachments/assets/5bca9ebe-1437-48f4-adc6-80142b906c4b" />
+<img width="1017" height="425" alt="{451EA650-1023-4B42-A783-8ED1B1070AD5}" src="https://github.com/user-attachments/assets/100ac356-b596-47a6-a610-bbfd2d9bc435" />
+<img width="1015" height="423" alt="{6E4DACA0-4EBA-443B-90FD-B908AA939366}" src="https://github.com/user-attachments/assets/b294460f-e86e-4968-ad1d-7aade5989edd" />
+<img width="1012" height="423" alt="{5ECAD170-8BC8-41EA-8562-DB8A44F514D4}" src="https://github.com/user-attachments/assets/e468290e-9253-4d19-a6b8-7d236a6dd05e" />
+<img width="1025" height="450" alt="{EBD7A182-DF20-415B-8738-1502F9B3FF3E}" src="https://github.com/user-attachments/assets/015084c1-0556-442f-869c-a12974525f92" />
+<img width="1082" height="426" alt="{A7277475-54F7-4B02-B860-2CCFD7CC6216}" src="https://github.com/user-attachments/assets/23cb6460-663e-4a0e-a820-68df2ebfc97a" />
+<img width="1150" height="583" alt="{C7CAC343-EFAF-4B5C-8676-6AE8E1BD5AA7}" src="https://github.com/user-attachments/assets/9eecffa9-339f-4e41-b55a-82e7e534a17a" />
+<img width="1126" height="647" alt="{FB66990A-7895-44D9-AB23-3FB80E3EE29E}" src="https://github.com/user-attachments/assets/75a3cfc5-6281-464e-9324-041110a30ff4" />
+<img width="1117" height="424" alt="{C876061C-2055-48FE-9D07-7E198409E7E3}" src="https://github.com/user-attachments/assets/76f4204d-b77a-49b8-b233-23b8999230fb" />
+<img width="1089" height="327" alt="{8A5A88C9-BAF8-41FF-B84D-A671115098E0}" src="https://github.com/user-attachments/assets/57d35457-36ea-47ef-b594-ecc760d5df2d" />
