@@ -2427,7 +2427,7 @@
     });
 
     // Smooth scroll-reveal for all cards
-    const revealTargets = document.querySelectorAll('.docs-channel, .product-card, .wallpaper-card, .music-card');
+    const revealTargets = document.querySelectorAll('.docs-channel, .wallpaper-card, .music-card');
     revealTargets.forEach(el => el.classList.add('reveal'));
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
