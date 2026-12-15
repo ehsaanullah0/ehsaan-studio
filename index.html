@@ -17,7 +17,71 @@
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,0,100&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet">
 
   <!-- Material Web Components -->
-  <script type="module" src="https://esm.run/@material/web/all.js"></script>
+  <script type="module" src="https://esm.run/@material/web/all.js">    // Copy UPI ID
+    const copyUpiBtn = document.getElementById('copy-upi-btn');
+    const copyUpiLabel = document.getElementById('copy-upi-label');
+    if (copyUpiBtn && copyUpiLabel) {
+      copyUpiBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText('csehsaan@nyes').then(() => {
+          copyUpiLabel.textContent = 'Copied!';
+          setTimeout(() => { copyUpiLabel.textContent = 'Copy UPI ID'; }, 2000);
+        });
+      });
+    }
+
+    // Page Switching (Home, Music, Library) & Mobile Swipe Gesture
+    const pages = ['home', 'music', 'library'];
+    function showPage(name) {
+      if (!pages.includes(name)) name = 'home';
+      pages.forEach(p => {
+        const el = document.getElementById('page-' + p);
+        if (el) el.classList.toggle('active', p === name);
+      });
+      document.querySelectorAll('.nav a[data-page]').forEach(a => {
+        a.classList.toggle('active', a.dataset.page === name);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-page]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = el.dataset.page;
+        history.replaceState(null, '', '#' + target);
+        showPage(target);
+      });
+    });
+
+    const initialHash = location.hash.replace('#', '');
+    if (pages.includes(initialHash)) showPage(initialHash);
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        const cur = pages.findIndex(p => document.getElementById('page-' + p).classList.contains('active'));
+        if (dx < 0 && cur < pages.length - 1) showPage(pages[cur + 1]);
+        if (dx > 0 && cur > 0) showPage(pages[cur - 1]);
+      }
+    }, { passive: true });
+
+    // LastWave Expandable Card Toggle
+    const lwCard = document.getElementById('lastwave-card');
+    const lwToggle = document.getElementById('lastwave-toggle');
+    const lwLabel = document.getElementById('lastwave-toggle-label');
+    if (lwCard && lwToggle && lwLabel) {
+      lwToggle.addEventListener('click', () => {
+        const isOpen = lwCard.classList.toggle('open');
+        lwLabel.textContent = isOpen ? 'Hide Instruction' : 'Open Instruction';
+      });
+    }
+  </script>
 
   <style id="theme">
     /* Material 3 Expressive Light & Dark Tokens */
@@ -2679,6 +2743,70 @@
     }
 
     applyPaletteAndAmoled();
+      // Copy UPI ID
+    const copyUpiBtn = document.getElementById('copy-upi-btn');
+    const copyUpiLabel = document.getElementById('copy-upi-label');
+    if (copyUpiBtn && copyUpiLabel) {
+      copyUpiBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText('csehsaan@nyes').then(() => {
+          copyUpiLabel.textContent = 'Copied!';
+          setTimeout(() => { copyUpiLabel.textContent = 'Copy UPI ID'; }, 2000);
+        });
+      });
+    }
+
+    // Page Switching (Home, Music, Library) & Mobile Swipe Gesture
+    const pages = ['home', 'music', 'library'];
+    function showPage(name) {
+      if (!pages.includes(name)) name = 'home';
+      pages.forEach(p => {
+        const el = document.getElementById('page-' + p);
+        if (el) el.classList.toggle('active', p === name);
+      });
+      document.querySelectorAll('.nav a[data-page]').forEach(a => {
+        a.classList.toggle('active', a.dataset.page === name);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-page]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = el.dataset.page;
+        history.replaceState(null, '', '#' + target);
+        showPage(target);
+      });
+    });
+
+    const initialHash = location.hash.replace('#', '');
+    if (pages.includes(initialHash)) showPage(initialHash);
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        const cur = pages.findIndex(p => document.getElementById('page-' + p).classList.contains('active'));
+        if (dx < 0 && cur < pages.length - 1) showPage(pages[cur + 1]);
+        if (dx > 0 && cur > 0) showPage(pages[cur - 1]);
+      }
+    }, { passive: true });
+
+    // LastWave Expandable Card Toggle
+    const lwCard = document.getElementById('lastwave-card');
+    const lwToggle = document.getElementById('lastwave-toggle');
+    const lwLabel = document.getElementById('lastwave-toggle-label');
+    if (lwCard && lwToggle && lwLabel) {
+      lwToggle.addEventListener('click', () => {
+        const isOpen = lwCard.classList.toggle('open');
+        lwLabel.textContent = isOpen ? 'Hide Instruction' : 'Open Instruction';
+      });
+    }
   </script>
 </body>
 </html>
