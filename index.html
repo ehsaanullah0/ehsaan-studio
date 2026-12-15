@@ -1986,6 +1986,79 @@
     .footer-links h4 {
       color: var(--md-sys-color-primary) !important;
     }
+    /* LastWave Expandable Card (same Material Yellow as Support card) */
+    .lastwave-card {
+      margin-top: 28px;
+      padding: 36px 40px;
+      border-radius: 36px;
+      background: #fef0a6;
+      color: #3d2e00;
+      --md-sys-color-primary: #6b5300;
+      --md-sys-color-on-primary: #ffffff;
+    }
+    html[data-dark="true"] .lastwave-card {
+      background: #524100;
+      color: #fef0a6;
+      --md-sys-color-primary: #fef0a6;
+      --md-sys-color-on-primary: #3d2e00;
+    }
+    .lastwave-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .lastwave-head h3 {
+      margin: 0 0 6px;
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-weight: 800;
+    }
+    .lastwave-head p {
+      margin: 0;
+      opacity: 0.9;
+    }
+    .lastwave-body {
+      display: none;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(0, 0, 0, 0.14);
+    }
+    html[data-dark="true"] .lastwave-body {
+      border-top-color: rgba(254, 240, 166, 0.2);
+    }
+    .lastwave-card.open .lastwave-body {
+      display: block;
+      animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lw-step {
+      background: rgba(0, 0, 0, 0.08);
+      border-radius: 22px;
+      padding: 20px 24px;
+      margin-bottom: 14px;
+    }
+    html[data-dark="true"] .lw-step {
+      background: rgba(0, 0, 0, 0.28);
+    }
+    .lw-step h4 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+    .lw-step p, .lw-step li {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+    .lw-step ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+    .lw-step a {
+      color: inherit;
+      font-weight: 800;
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
@@ -2488,6 +2561,71 @@
             <p>Tap <strong>Sync</strong> so hundreds or even thousands of songs easily sync from the cloud without using your mobile storage.</p>
           </li>
         </ul>
+
+        <!-- LastWave Lossless Music Downloader Expandable Card -->
+        <div id="lastwave-card" class="lastwave-card">
+          <div class="lastwave-head">
+            <div>
+              <h3>LastWave Lossless Music Downloader</h3>
+              <p>Install LastWave v4.2.0+ &amp; connect lossless FLAC streaming addons.</p>
+            </div>
+            <md-filled-button id="lastwave-toggle" class="wp-btn">
+              <md-icon slot="icon">expand_more</md-icon>
+              <span id="lastwave-toggle-label">Open Instruction</span>
+            </md-filled-button>
+          </div>
+
+          <div class="lastwave-body">
+            <div class="lw-step">
+              <h4>Install LastWave v4.2.0 or newer</h4>
+              <p>Download the latest APK from the <a href="https://lastwave.app/#downloads" target="_blank">downloads section</a>. Any version from v4.2.0 onward supports lossless addons.</p>
+              <p>If you already have LastWave installed, check <strong>Settings &rarr; About</strong> to verify your version. If it's older than v4.2.0, update before continuing.</p>
+            </div>
+
+            <div class="lw-step">
+              <h4>1. Create an account &amp; verify via Telegram or Discord</h4>
+              <p>Create an account on <a href="https://addons.clashgram.org/" target="_blank">addons.clashgram.org</a> and verify it using Telegram or Discord.</p>
+              <ul>
+                <li><strong>Option A (Telegram):</strong> Open <a href="https://t.me/lastwave_bot" target="_blank">@lastwave_bot</a> and send <code>/start</code>. Copy the 6-digit code from the website, join the <a href="https://t.me/clashprojects" target="_blank">Telegram channel</a>, re-send the code to the bot, then click <strong>Confirm &amp; unlock URL</strong>.</li>
+                <li><strong>Option B (Discord 1-Click):</strong> Select Discord on the verification page and tap <strong>Authorize</strong> (create a free account at <a href="https://discord.com/register" target="_blank">discord.com/register</a> if needed).</li>
+              </ul>
+            </div>
+
+            <div class="lw-step">
+              <h4>2. Complete GitHub Verification (Required)</h4>
+              <ul>
+                <li>Inside your Dashboard, find the <strong>GitHub Verification</strong> card at the bottom to unlock your addon endpoint and 300 plays/day (resets at 00:00 UTC).</li>
+                <li>Click <strong>Connect GitHub</strong> and authorize your GitHub account.</li>
+                <li>Star both required repositories: <strong>Clash-Projects/LastWave-Native</strong> and <strong>Clash-Projects/LastWave-Desktop</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="lw-step">
+              <h4>3. Copy your endpoint</h4>
+              <p>Your Primary Addon Endpoint (<code>https://addons.clashgram.org/a/xxxxxxxx/</code>) will appear on the Dashboard. Tap <strong>Copy</strong> (or use Open in LastWave / QR Pair directly).</p>
+              <p><em>Keep your URL private.</em> If it ever leaks, click <strong>Regenerate Key</strong> in the Security card to invalidate the old URL immediately.</p>
+            </div>
+
+            <div class="lw-step">
+              <h4>4. Connect in LastWave app</h4>
+              <ul>
+                <li>Open LastWave and go to <strong>Settings &rarr; Provider Modules &rarr; Add Streaming Addon</strong>.</li>
+                <li>Paste the URL into the text field and tap <strong>Connect</strong>.</li>
+                <li>Once connected, the toggle flips to active (<strong>Active and connected</strong>). Lossless FLAC streaming is now active (up to 300 songs/day, resetting at 00:00 UTC), falling back to Opus when unavailable.</li>
+              </ul>
+            </div>
+
+            <div class="lw-step">
+              <h4>Community &amp; Alternative Addons</h4>
+              <p>Prefer to skip GitHub &amp; Telegram/Discord verification? Connect any of these endpoints using Step 4:</p>
+              <ul>
+                <li><strong>A. Lossless Bridge (14 Days Validity):</strong> Open <a href="https://losslessbridge.velixir.run/" target="_blank">losslessbridge.velixir.run</a>, sign in with Discord, copy the URL, and paste in LastWave. Credits to <a href="https://discord.com/users/781996807764836383" target="_blank">Elio</a> &middot; <a href="https://discord.gg/P54N8g8rF" target="_blank">Discord server</a>.</li>
+                <li><strong>B. Freebies Bridge (No Account Needed):</strong> Open <a href="https://freebies-bridge.vercel.app/" target="_blank">freebies-bridge.vercel.app</a>, generate a personal Bridge URL, and copy it (300 streams/URL, 1 URL/IP per 24h).</li>
+                <li><strong>C. Self-Hosted Addon Generator (Amazon Music):</strong> Sign up on <a href="https://music.amazon.com/" target="_blank">music.amazon.com</a>, open <a href="https://lovebitches.clashgram.org/" target="_blank">the developer's addon generator</a>, and follow the walkthrough to generate your personal addon URL.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -2853,6 +2991,16 @@
         if (dx > 0 && cur > 0) showPage(pages[cur - 1]);
       }
     }, { passive: true });
+    // LastWave Expandable Card Toggle
+    const lwCard = document.getElementById('lastwave-card');
+    const lwToggle = document.getElementById('lastwave-toggle');
+    const lwLabel = document.getElementById('lastwave-toggle-label');
+    if (lwCard && lwToggle && lwLabel) {
+      lwToggle.addEventListener('click', () => {
+        const isOpen = lwCard.classList.toggle('open');
+        lwLabel.textContent = isOpen ? 'Hide Instruction' : 'Open Instruction';
+      });
+    }
   </script>
 </body>
 </html>
