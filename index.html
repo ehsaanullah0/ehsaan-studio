@@ -17,71 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,0,100&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet">
 
   <!-- Material Web Components -->
-  <script type="module" src="https://esm.run/@material/web/all.js">    // Copy UPI ID
-    const copyUpiBtn = document.getElementById('copy-upi-btn');
-    const copyUpiLabel = document.getElementById('copy-upi-label');
-    if (copyUpiBtn && copyUpiLabel) {
-      copyUpiBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText('csehsaan@nyes').then(() => {
-          copyUpiLabel.textContent = 'Copied!';
-          setTimeout(() => { copyUpiLabel.textContent = 'Copy UPI ID'; }, 2000);
-        });
-      });
-    }
-
-    // Page Switching (Home, Music, Library) & Mobile Swipe Gesture
-    const pages = ['home', 'music', 'library'];
-    function showPage(name) {
-      if (!pages.includes(name)) name = 'home';
-      pages.forEach(p => {
-        const el = document.getElementById('page-' + p);
-        if (el) el.classList.toggle('active', p === name);
-      });
-      document.querySelectorAll('.nav a[data-page]').forEach(a => {
-        a.classList.toggle('active', a.dataset.page === name);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    document.querySelectorAll('[data-page]').forEach(el => {
-      el.addEventListener('click', (e) => {
-        e.preventDefault();
-        const target = el.dataset.page;
-        history.replaceState(null, '', '#' + target);
-        showPage(target);
-      });
-    });
-
-    const initialHash = location.hash.replace('#', '');
-    if (pages.includes(initialHash)) showPage(initialHash);
-
-    let touchStartX = 0;
-    let touchStartY = 0;
-    document.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-      touchStartY = e.changedTouches[0].screenY;
-    }, { passive: true });
-    document.addEventListener('touchend', (e) => {
-      const dx = e.changedTouches[0].screenX - touchStartX;
-      const dy = e.changedTouches[0].screenY - touchStartY;
-      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-        const cur = pages.findIndex(p => document.getElementById('page-' + p).classList.contains('active'));
-        if (dx < 0 && cur < pages.length - 1) showPage(pages[cur + 1]);
-        if (dx > 0 && cur > 0) showPage(pages[cur - 1]);
-      }
-    }, { passive: true });
-
-    // LastWave Expandable Card Toggle
-    const lwCard = document.getElementById('lastwave-card');
-    const lwToggle = document.getElementById('lastwave-toggle');
-    const lwLabel = document.getElementById('lastwave-toggle-label');
-    if (lwCard && lwToggle && lwLabel) {
-      lwToggle.addEventListener('click', () => {
-        const isOpen = lwCard.classList.toggle('open');
-        lwLabel.textContent = isOpen ? 'Hide Instruction' : 'Open Instruction';
-      });
-    }
-  </script>
+  <script type="module" src="https://esm.run/@material/web/all.js"></script>
 
   <style id="theme">
     /* Material 3 Expressive Light & Dark Tokens */
@@ -1889,7 +1825,266 @@
       animation: waveFlow 2.4s linear infinite;
     }
 
-    
+    /* Small Wavy Circular Mouse Cursor (Desktop) */
+    @media (hover: hover) {
+      body.has-wavy-cursor, body.has-wavy-cursor a, body.has-wavy-cursor button, body.has-wavy-cursor md-filled-button, body.has-wavy-cursor md-filled-tonal-button, body.has-wavy-cursor md-outlined-button, body.has-wavy-cursor md-icon-button {
+        cursor: none !important;
+      }
+      #wavy-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 18px;
+        height: 18px;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+        opacity: 0;
+      }
+      #wavy-cursor.active { opacity: 1; }
+      #wavy-cursor.hovering { width: 26px; height: 26px; }
+      #wavy-cursor svg {
+        width: 100%;
+        height: 100%;
+        fill: var(--md-sys-color-primary);
+        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+        animation: spinSlow 6s linear infinite;
+      }
+    }
+    @media (hover: none) {
+      #wavy-cursor { display: none !important; }
+    }
+    .support-card {
+      grid-template-columns: 1.2fr 0.8fr !important;
+      gap: 32px !important;
+      align-items: center !important;
+    }
+    .upi-box {
+      background: rgba(0, 0, 0, 0.12);
+      border-radius: 26px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    html[data-dark="true"] .upi-box {
+      background: rgba(0, 0, 0, 0.35);
+    }
+    .upi-box-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+    .upi-box-id {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .upi-copy-btn {
+      margin-top: 6px;
+      --md-filled-tonal-button-container-height: 46px;
+      --md-filled-tonal-button-container-color: rgba(107, 83, 0, 0.18);
+      --md-filled-tonal-button-label-text-color: #3d2e00;
+      --md-filled-tonal-button-icon-color: #3d2e00;
+    }
+    html[data-dark="true"] .upi-copy-btn {
+      --md-filled-tonal-button-container-color: rgba(254, 240, 166, 0.18);
+      --md-filled-tonal-button-label-text-color: #fef0a6;
+      --md-filled-tonal-button-icon-color: #fef0a6;
+    }
+    @media (max-width: 1024px) {
+      .support-card {
+        grid-template-columns: 1fr !important;
+      }
+    }
+    .page-view { display: none; }
+    .page-view.active { display: block; animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .subpage-hero {
+      min-height: 62vh;
+      display: flex;
+      align-items: center;
+      padding: 130px 0 48px;
+    }
+    .steps-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 16px;
+    }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 22px 26px;
+      border-radius: 26px;
+      background: var(--md-sys-color-surface-container-high);
+    }
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+    .step-item p {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--md-sys-color-on-surface);
+    }
+    .library-wrap {
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 130px 0 60px;
+      text-align: center;
+    }
+    .library-card {
+      max-width: 660px;
+      padding: 52px 40px;
+      border-radius: 40px;
+      background: var(--md-sys-color-surface-container-high);
+    }
+    .library-icon {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 24px;
+      display: grid;
+      place-items: center;
+      color: var(--md-sys-color-on-primary-container);
+    }
+    .library-icon svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      fill: var(--md-sys-color-primary-container);
+    }
+    .library-icon md-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 40px;
+    }
+    #page-music md-icon {
+      width: auto;
+      height: auto;
+      overflow: visible;
+      line-height: 1;
+    }
+    .library-icon svg { fill: #ffdad6 !important; }
+    .library-icon md-icon { color: #ba1a1a !important; }
+    html[data-dark="true"] .library-icon svg { fill: #93000a !important; }
+    html[data-dark="true"] .library-icon md-icon { color: #ffb4ab !important; }
+    .footer-links h4 {
+      color: var(--md-sys-color-primary) !important;
+    }
+    /* LastWave Expandable Card (same Material Yellow as Support card) */
+    .lastwave-card {
+      margin-top: 28px;
+      padding: 36px 40px;
+      border-radius: 36px;
+      background: #fef0a6;
+      color: #3d2e00;
+      --md-sys-color-primary: #6b5300;
+      --md-sys-color-on-primary: #ffffff;
+    }
+    html[data-dark="true"] .lastwave-card {
+      background: #524100;
+      color: #fef0a6;
+      --md-sys-color-primary: #fef0a6;
+      --md-sys-color-on-primary: #3d2e00;
+    }
+    .lastwave-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .lastwave-head h3 {
+      margin: 0 0 6px;
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-weight: 800;
+    }
+    .lastwave-head p {
+      margin: 0;
+      opacity: 0.9;
+    }
+    .lastwave-body {
+      display: none;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(0, 0, 0, 0.14);
+    }
+    html[data-dark="true"] .lastwave-body {
+      border-top-color: rgba(254, 240, 166, 0.2);
+    }
+    .lastwave-card.open .lastwave-body {
+      display: block;
+      animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lw-step {
+      background: rgba(0, 0, 0, 0.08);
+      border-radius: 22px;
+      padding: 20px 24px;
+      margin-bottom: 14px;
+    }
+    html[data-dark="true"] .lw-step {
+      background: rgba(0, 0, 0, 0.28);
+    }
+    .lw-step h4 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+    .lw-step p, .lw-step li {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+    .lw-step ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+    .lw-step a {
+      color: inherit;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+    /* Deep Red Pills & Music Page Icon */
+    .version-chip {
+      background: #93000a !important;
+      color: #ffdad6 !important;
+    }
+    html[data-dark="true"] .version-chip {
+      background: #690005 !important;
+      color: #ffb4ab !important;
+    }
+    #page-music .hero-shape-bg {
+      fill: #93000a !important;
+    }
+    #page-music .hero-art md-icon {
+      color: #ffdad6 !important;
+    }
+    html[data-dark="true"] #page-music .hero-shape-bg {
+      fill: #690005 !important;
+    }
+    html[data-dark="true"] #page-music .hero-art md-icon {
+      color: #ffb4ab !important;
+    }
+
+    /* Personal Documentations heading same size as Product card names */
+    .docs-copy h2 {
+      font-size: clamp(2rem, 3.5vw, 3rem) !important;
+    }
   </style>
 </head>
 <body>
@@ -2619,6 +2814,8 @@
       </div>
     </div>
   </div>
+  
+  
 <script>
     const html = document.documentElement;
     const themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -2743,60 +2940,7 @@
     }
 
     applyPaletteAndAmoled();
-      // Copy UPI ID
-    const copyUpiBtn = document.getElementById('copy-upi-btn');
-    const copyUpiLabel = document.getElementById('copy-upi-label');
-    if (copyUpiBtn && copyUpiLabel) {
-      copyUpiBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText('csehsaan@nyes').then(() => {
-          copyUpiLabel.textContent = 'Copied!';
-          setTimeout(() => { copyUpiLabel.textContent = 'Copy UPI ID'; }, 2000);
-        });
-      });
-    }
-
-    // Page Switching (Home, Music, Library) & Mobile Swipe Gesture
-    const pages = ['home', 'music', 'library'];
-    function showPage(name) {
-      if (!pages.includes(name)) name = 'home';
-      pages.forEach(p => {
-        const el = document.getElementById('page-' + p);
-        if (el) el.classList.toggle('active', p === name);
-      });
-      document.querySelectorAll('.nav a[data-page]').forEach(a => {
-        a.classList.toggle('active', a.dataset.page === name);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    document.querySelectorAll('[data-page]').forEach(el => {
-      el.addEventListener('click', (e) => {
-        e.preventDefault();
-        const target = el.dataset.page;
-        history.replaceState(null, '', '#' + target);
-        showPage(target);
-      });
-    });
-
-    const initialHash = location.hash.replace('#', '');
-    if (pages.includes(initialHash)) showPage(initialHash);
-
-    let touchStartX = 0;
-    let touchStartY = 0;
-    document.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-      touchStartY = e.changedTouches[0].screenY;
-    }, { passive: true });
-    document.addEventListener('touchend', (e) => {
-      const dx = e.changedTouches[0].screenX - touchStartX;
-      const dy = e.changedTouches[0].screenY - touchStartY;
-      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-        const cur = pages.findIndex(p => document.getElementById('page-' + p).classList.contains('active'));
-        if (dx < 0 && cur < pages.length - 1) showPage(pages[cur + 1]);
-        if (dx > 0 && cur > 0) showPage(pages[cur - 1]);
-      }
-    }, { passive: true });
-
+    , { passive: true });
     // LastWave Expandable Card Toggle
     const lwCard = document.getElementById('lastwave-card');
     const lwToggle = document.getElementById('lastwave-toggle');
