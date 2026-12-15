@@ -1973,6 +1973,19 @@
       z-index: 1;
       font-size: 40px;
     }
+    #page-music md-icon {
+      width: auto;
+      height: auto;
+      overflow: visible;
+      line-height: 1;
+    }
+    .library-icon svg { fill: #ffdad6 !important; }
+    .library-icon md-icon { color: #ba1a1a !important; }
+    html[data-dark="true"] .library-icon svg { fill: #93000a !important; }
+    html[data-dark="true"] .library-icon md-icon { color: #ffb4ab !important; }
+    .footer-links h4 {
+      color: var(--md-sys-color-primary) !important;
+    }
   </style>
 </head>
 <body>
@@ -2691,21 +2704,7 @@
       revealTargets.forEach(el => el.classList.add('shown'));
     }
 
-    // Active nav link highlight on scroll
-    const navLinks = document.querySelectorAll('.nav a');
-    const sections = ['top', 'docs', 'products', 'wallpapers', 'music'].map(id => document.getElementById(id));
-    window.addEventListener('scroll', () => {
-      const scrollY = window.scrollY + 180;
-      let current = 'top';
-      for (const sec of sections) {
-        if (sec && sec.offsetTop <= scrollY) {
-          current = sec.id;
-        }
-      }
-      navLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
-      });
-    }, { passive: true });
+    
 
     // Appearance Modal & Dynamic Color Palettes
     const palettes = {
