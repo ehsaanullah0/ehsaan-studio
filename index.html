@@ -2085,6 +2085,9 @@
     .docs-copy h2 {
       font-size: clamp(2rem, 3.5vw, 3rem) !important;
     }
+    #wavy-cursor { display: none !important; }
+    body, a, button, md-filled-button, md-filled-tonal-button, md-outlined-button, md-icon-button { cursor: auto !important; }
+    a, button, md-filled-button, md-filled-tonal-button, md-outlined-button, md-icon-button { cursor: pointer !important; }
   </style>
 </head>
 <body>
@@ -2815,7 +2818,9 @@
     </div>
   </div>
   
-  
+  <div id="wavy-cursor" aria-hidden="true">
+    <svg viewBox="0 0 1 1"><path d="M0.5000 0.0218C0.5488 0.0218 0.5976 0.0404 0.6349 0.0776C0.6654 0.1079 0.7052 0.1271 0.7480 0.1320C0.8526 0.1440 0.9278 0.2383 0.9162 0.3429C0.9115 0.3857 0.9213 0.4289 0.9442 0.4654C1.0000 0.5546 0.9732 0.6722 0.8841 0.7284C0.8477 0.7513 0.8201 0.7859 0.8058 0.8265C0.7709 0.9258 0.6622 0.9782 0.5628 0.9436C0.5221 0.9294 0.4779 0.9294 0.4372 0.9436C0.3378 0.9782 0.2291 0.9258 0.1942 0.8265C0.1799 0.7859 0.1523 0.7513 0.1159 0.7284C0.0268 0.6722 0.0000 0.5546 0.0558 0.4654C0.0787 0.4289 0.0885 0.3857 0.0838 0.3429C0.0722 0.2383 0.1474 0.1440 0.2520 0.1320C0.2948 0.1271 0.3346 0.1079 0.3651 0.0776C0.4024 0.0404 0.4512 0.0218 0.5000 0.0218Z"/></svg>
+  </div>
 <script>
     const html = document.documentElement;
     const themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -2940,7 +2945,76 @@
     }
 
     applyPaletteAndAmoled();
+    // Wavy Circular Cursor
+    const wc = document.getElementById('wavy-cursor');
+    if (wc) {
+      const moveCursor = (e) => {
+        document.body.classList.add('has-wavy-cursor');
+        wc.classList.add('active');
+        wc.style.opacity = '1';
+        wc.style.left = e.clientX + 'px';
+        wc.style.top = e.clientY + 'px';
+      };
+      window.addEventListener('pointermove', moveCursor, { passive: true });
+      window.addEventListener('mousemove', moveCursor, { passive: true });
+      document.addEventListener('mouseleave', () => wc.classList.remove('active'));
+      document.querySelectorAll('a, button, md-filled-button, md-filled-tonal-button, md-outlined-button, md-icon-button').forEach(el => {
+        el.addEventListener('mouseenter', () => wc.classList.add('hovering'));
+        el.addEventListener('mouseleave', () => wc.classList.remove('hovering'));
+      });
+    }
+    // Copy UPI ID
+    const copyUpiBtn = document.getElementById('copy-upi-btn');
+    const copyUpiLabel = document.getElementById('copy-upi-label');
+    if (copyUpiBtn && copyUpiLabel) {
+      copyUpiBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText('csehsaan@nyes').then(() => {
+          copyUpiLabel.textContent = 'Copied!';
+          setTimeout(() => { copyUpiLabel.textContent = 'Copy UPI ID'; }, 2000);
+        });
+      });
+    }
+    // Page Switching (Home, Music, Library) & Mobile Swipe Gesture
+    const pages = ['home', 'music', 'library'];
+    function showPage(name) {
+      if (!pages.includes(name)) name = 'home';
+      pages.forEach(p => {
+        const el = document.getElementById('page-' + p);
+        if (el) el.classList.toggle('active', p === name);
+      });
+      document.querySelectorAll('.nav a[data-page]').forEach(a => {
+        a.classList.toggle('active', a.dataset.page === name);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
+    document.querySelectorAll('[data-page]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = el.dataset.page;
+        history.replaceState(null, '', '#' + target);
+        showPage(target);
+      });
+    });
+
+    const initialHash = location.hash.replace('#', '');
+    if (pages.includes(initialHash)) showPage(initialHash);
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        const cur = pages.findIndex(p => document.getElementById('page-' + p).classList.contains('active'));
+        if (dx < 0 && cur < pages.length - 1) showPage(pages[cur + 1]);
+        if (dx > 0 && cur > 0) showPage(pages[cur - 1]);
+      }
+    }, { passive: true });
     // LastWave Expandable Card Toggle
     const lwCard = document.getElementById('lastwave-card');
     const lwToggle = document.getElementById('lastwave-toggle');
