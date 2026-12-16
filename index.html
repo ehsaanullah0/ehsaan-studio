@@ -2102,6 +2102,85 @@
       --md-filled-button-hover-label-text-color: #ffb4ab;
       --md-filled-button-hover-icon-color: #ffb4ab;
     }
+    /* Library Category Cards */
+    .lib-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+    }
+    .lib-card {
+      position: relative;
+      overflow: hidden;
+      padding: 34px;
+      border-radius: 36px;
+      background: var(--lib-bg);
+      color: var(--lib-fg);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+    }
+    .lib-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+    }
+    .lib-card > * { position: relative; z-index: 1; }
+    .lib-card h3 {
+      margin: 0 0 18px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lib-items {
+      display: grid;
+      gap: 10px;
+    }
+    .lib-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.07);
+      color: inherit;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    html[data-dark="true"] .lib-item {
+      background: rgba(0, 0, 0, 0.26);
+    }
+    .lib-item:hover {
+      background: rgba(0, 0, 0, 0.13);
+      transform: translateX(3px);
+    }
+    html[data-dark="true"] .lib-item:hover {
+      background: rgba(0, 0, 0, 0.4);
+    }
+    .lib-item b { display: block; font-size: 0.98rem; }
+    .lib-item span { font-size: 0.85rem; opacity: 0.85; }
+
+    .lib-pink { --lib-bg: #ffd8ec; --lib-fg: #3e0027; }
+    html[data-dark="true"] .lib-pink { --lib-bg: #7a2254; --lib-fg: #ffd8ec; }
+
+    .lib-teal { --lib-bg: #bbece9; --lib-fg: #002020; }
+    html[data-dark="true"] .lib-teal { --lib-bg: #004f4f; --lib-fg: #bbece9; }
+
+    .lib-green { --lib-bg: #cbeea5; --lib-fg: #1d3704; }
+    html[data-dark="true"] .lib-green { --lib-bg: #334e17; --lib-fg: #cbeea5; }
+
+    .lib-amber { --lib-bg: #fef0a6; --lib-fg: #3d2e00; }
+    html[data-dark="true"] .lib-amber { --lib-bg: #524100; --lib-fg: #fef0a6; }
+
+    .lib-indigo { --lib-bg: #dee0ff; --lib-fg: #00105c; }
+    html[data-dark="true"] .lib-indigo { --lib-bg: #293ca0; --lib-fg: #dee0ff; }
+
+    .lib-violet { --lib-bg: #eaddff; --lib-fg: #21005d; }
+    html[data-dark="true"] .lib-violet { --lib-bg: #4f378b; --lib-fg: #eaddff; }
+
+    @media (max-width: 1024px) {
+      .lib-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -2674,25 +2753,85 @@
     </section>
   </main>
 
-  <!-- Library Page (/library) -->
+    <!-- Library Page (/library) -->
   <main id="page-library" class="page-view">
-    <section class="library-wrap">
-      <div class="container" style="display:flex; justify-content:center;">
-        <div class="library-card">
-          <div class="library-icon" aria-hidden="true">
-            <svg class="spin-shape" viewBox="0 0 1 1">
-              <path d="M0.5000 0.0052C0.5256 0.0052 0.5512 0.0155 0.5700 0.0361C0.5949 0.0634 0.6335 0.0738 0.6688 0.0625C0.7219 0.0456 0.7781 0.0781 0.7900 0.1325C0.7979 0.1687 0.8262 0.1969 0.8623 0.2048C0.9168 0.2167 0.9492 0.2729 0.9323 0.3261C0.9211 0.3613 0.9314 0.3999 0.9588 0.4248C1.0000 0.4624 1.0000 0.5273 0.9588 0.5649C0.9314 0.5898 0.9211 0.6283 0.9323 0.6636C0.9492 0.7167 0.9168 0.7729 0.8623 0.7849C0.8262 0.7928 0.7979 0.8210 0.7900 0.8571C0.7781 0.9116 0.7219 0.9441 0.6688 0.9272C0.6335 0.9159 0.5949 0.9263 0.5700 0.9536C0.5324 0.9948 0.4676 0.9948 0.4300 0.9536C0.4051 0.9263 0.3665 0.9159 0.3312 0.9272C0.2781 0.9441 0.2219 0.9116 0.2100 0.8571C0.2021 0.8210 0.1738 0.7928 0.1377 0.7849C0.0832 0.7729 0.0508 0.7167 0.0677 0.6636C0.0789 0.6283 0.0686 0.5898 0.0412 0.5649C0.0000 0.5273 0.0000 0.4624 0.0412 0.4248C0.0686 0.3999 0.0789 0.3613 0.0677 0.3261C0.0508 0.2729 0.0832 0.2167 0.1377 0.2048C0.1738 0.1969 0.2021 0.1687 0.2100 0.1325C0.2219 0.0781 0.2781 0.0456 0.3312 0.0625C0.3665 0.0738 0.4051 0.0634 0.4300 0.0361C0.4488 0.0155 0.4744 0.0052 0.5000 0.0052Z"></path>
-            </svg>
-            <md-icon>priority_high</md-icon>
-          </div>
-          <h1 style="margin:0 0 14px; font-size:clamp(2rem, 4vw, 2.8rem); font-weight:800;">Coming Soon</h1>
-          <p class="lead" style="margin:0 auto 28px;">
-            This page is built for providing a wider library of free stuff available on the internet. The listing is under development, but you can request me any resource to list here.
-          </p>
-          <md-filled-button class="wp-btn" href="mailto:worsmon@proton.me">
-            <md-icon slot="icon">mail</md-icon>
-            Contact
-          </md-filled-button>
+    <section class="section" style="padding-top: 120px;">
+      <div class="container">
+        <h1 class="section-title">Resource Library</h1>
+        <p class="section-lead">Curated free, open-source, and privacy-first tools organized by category.</p>
+
+        <div class="lib-grid">
+          <!-- 1. Streaming & Media -->
+          <article class="lib-card lib-pink">
+            <h3><md-icon>play_circle</md-icon> Streaming &amp; Media</h3>
+            <div class="lib-items">
+              <a class="lib-item" href="https://ehsaanplay.ai.studio" target="_blank"><div><b>EHSAAN PLAY</b><span>Watchlist manager</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://github.com/vega-org" target="_blank"><div><b>VEGA-ORG</b><span>Streaming hub</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://github.com/recloudstream/cloudstream" target="_blank"><div><b>CloudStream</b><span>Video streaming client</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://github.com/realidkroo/Mochy-Music" target="_blank"><div><b>MOCHY MUSICS</b><span>Music app with great visuals</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://github.com/Juanoto2012/ReTune" target="_blank"><div><b>Re-Tune</b><span>Music discovery and listening</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://github.com/Clash-Projects/LastWave-native" target="_blank"><div><b>LastWave</b><span>FLAC and music playback</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://github.com/PixelPlayerHQ/PixelPlayer" target="_blank"><div><b>Pixel Player</b><span>Music player</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://github.com/xlollx/Trackhop/releases" target="_blank"><div><b>TRACKHOP</b><span>Transfer listening activity between music services</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://github.com/coldMEW/Hush" target="_blank"><div><b>HUSH</b><span>A cleaner Spotify listening experience</span></div><md-icon>open_in_new</md-icon></a>
+            </div>
+          </article>
+
+          <!-- 2. Privacy & Security -->
+          <article class="lib-card lib-teal">
+            <h3><md-icon>shield</md-icon> Privacy &amp; Security</h3>
+            <div class="lib-items">
+              <a class="lib-item" href="https://play.google.com/store/search?q=brave&c=apps&hl=en_IN" target="_blank"><div><b>Brave Browser</b><span>Privacy-focused browsing</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://play.google.com/store/apps/details?id=ch.protonmail.android" target="_blank"><div><b>Proton Mail</b><span>Private email</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://ente.com/auth/" target="_blank"><div><b>ente Auth</b><span>Two-factor authentication</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://mega.io/" target="_blank"><div><b>MEGA</b><span>Cloud privacy and storage</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://github.com/megadose/holehe" target="_blank"><div><b>holehe</b><span>Check where you login</span></div><md-icon>open_in_new</md-icon></a>
+            </div>
+          </article>
+
+          <!-- 3. Productivity & Finance -->
+          <article class="lib-card lib-green">
+            <h3><md-icon>task_alt</md-icon> Productivity &amp; Finance</h3>
+            <div class="lib-items">
+              <a class="lib-item" href="https://github.com/shub39/Grit/releases" target="_blank"><div><b>Grit</b><span>Habit tracking</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://play.google.com/store/search?q=cashew&c=apps&hl=en_IN" target="_blank"><div><b>Cashew</b><span>Expense management</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://github.com/sachit1751-art/MoneyPal" target="_blank"><div><b>moneypal</b><span>Expense manager</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://github.com/1372Slash/Zenith" target="_blank"><div><b>Zenith Wellbeing</b><span>Digital wellbeing</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://github.com/nsh07/Tomato" target="_blank"><div><b>Tomato Pomodoro</b><span>Focus sessions</span></div><md-icon>open_in_new</md-icon></a>
+            </div>
+          </article>
+
+          <!-- 4. Utilities & File Sharing -->
+          <article class="lib-card lib-amber">
+            <h3><md-icon>build</md-icon> Utilities &amp; File Sharing</h3>
+            <div class="lib-items">
+              <a class="lib-item" href="https://play.google.com/store/apps/dev?id=7297838378654322558&hl=en_IN" target="_blank"><div><b>Fossify Apps</b><span>Open-source utilities</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://ehsaanqr.ai.studio" target="_blank"><div><b>EHSAAN QR</b><span>QR code tools</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://play.google.com/store/search?q=local%20send&c=apps&hl=en_IN" target="_blank"><div><b>LocalSend</b><span>Local file sharing</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://github.com/muhammadhaseebiqbal-dev/Screen-Recorder" target="_blank"><div><b>Screen Recorder</b><span>Screen recording</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://play.google.com/store/apps/details?id=com.paget96.batteryguru&pcampaignid=web_share" target="_blank"><div><b>Battery Guru</b><span>Battery statistics</span></div><md-icon>open_in_new</md-icon></a>
+            </div>
+          </article>
+
+          <!-- 5. Bookmarks & App Discovery -->
+          <article class="lib-card lib-indigo">
+            <h3><md-icon>explore</md-icon> Bookmarks &amp; App Discovery</h3>
+            <div class="lib-items">
+              <a class="lib-item" href="https://play.google.com/store/apps/details?id=com.zarnth.savr&pcampaignid=web_share" target="_blank"><div><b>SAVR</b><span>Save content</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://github.com/LinkoraApp/Linkora" target="_blank"><div><b>Linkora</b><span>Organize links</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://github.com/RookieEnough/Orion-Store" target="_blank"><div><b>Orion Store</b><span>App discovery</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://github.com/bikram-agarwal/ObtainX" target="_blank"><div><b>ObtainX</b><span>App updates</span></div><md-icon>open_in_new</md-icon></a>
+            </div>
+          </article>
+
+          <!-- 6. Desktop & AI Tools -->
+          <article class="lib-card lib-violet">
+            <h3><md-icon>desktop_windows</md-icon> Desktop &amp; AI Tools</h3>
+            <div class="lib-items">
+              <a class="lib-item" href="https://github.com/OpenWhispr/openwhispr" target="_blank"><div><b>openwhisper</b><span>Alternative of Whisper Flow</span></div><md-icon>open_in_new</md-icon></a>
+              <a class="lib-item" href="https://github.com/massgravel/Microsoft-Activation-Scripts" target="_blank"><div><b>ms activation script</b><span>Activate your Windows for free</span></div><md-icon>open_in_new</md-icon></a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
