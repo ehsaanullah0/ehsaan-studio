@@ -2181,6 +2181,20 @@
     @media (max-width: 1024px) {
       .lib-grid { grid-template-columns: 1fr; }
     }
+    .lib-grid.collapsed { display: none; }
+    .lib-revive-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 24px 0 12px;
+    }
+    .lib-revive-pill {
+      --md-filled-button-container-height: 58px;
+      --md-filled-button-label-text-size: 1.02rem;
+      --md-filled-button-leading-space: 30px;
+      --md-filled-button-trailing-space: 30px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
   </style>
 </head>
 <body>
@@ -2760,7 +2774,14 @@
         <h1 class="section-title">Resource Library</h1>
         <p class="section-lead">Curated free, open-source, and privacy-first tools organized by category.</p>
 
-        <div class="lib-grid">
+                <div class="lib-revive-wrap">
+          <md-filled-button id="lib-revive-btn" class="lib-revive-pill">
+            <md-icon slot="icon">auto_awesome</md-icon>
+            REVIVE THE NEW SOUL OF ANDROID
+          </md-filled-button>
+        </div>
+
+        <div id="lib-grid" class="lib-grid collapsed">
           <!-- 1. Streaming & Media -->
           <article class="lib-card lib-pink">
             <h3><md-icon>play_circle</md-icon> Streaming &amp; Media</h3>
@@ -3177,6 +3198,14 @@
       lwToggle.addEventListener('click', () => {
         const isOpen = lwCard.classList.toggle('open');
         lwLabel.textContent = isOpen ? 'Hide Instruction' : 'Open Instruction';
+      });
+    }
+    // Library Revive Pill Toggle
+    const libReviveBtn = document.getElementById('lib-revive-btn');
+    const libGrid = document.getElementById('lib-grid');
+    if (libReviveBtn && libGrid) {
+      libReviveBtn.addEventListener('click', () => {
+        libGrid.classList.toggle('collapsed');
       });
     }
   </script>
