@@ -2088,6 +2088,20 @@
     #wavy-cursor { display: none !important; }
     body.has-wavy-cursor, body.has-wavy-cursor * { cursor: auto !important; }
     body.has-wavy-cursor a, body.has-wavy-cursor button, body.has-wavy-cursor md-filled-button, body.has-wavy-cursor md-filled-tonal-button, body.has-wavy-cursor md-outlined-button, body.has-wavy-cursor md-icon-button { cursor: pointer !important; }
+    .wp-tg-btn {
+      --md-filled-button-container-color: #93000a;
+      --md-filled-button-label-text-color: #ffdad6;
+      --md-filled-button-icon-color: #ffdad6;
+      --md-filled-button-hover-label-text-color: #ffdad6;
+      --md-filled-button-hover-icon-color: #ffdad6;
+    }
+    html[data-dark="true"] .wp-tg-btn {
+      --md-filled-button-container-color: #690005;
+      --md-filled-button-label-text-color: #ffb4ab;
+      --md-filled-button-icon-color: #ffb4ab;
+      --md-filled-button-hover-label-text-color: #ffb4ab;
+      --md-filled-button-hover-icon-color: #ffb4ab;
+    }
   </style>
 </head>
 <body>
@@ -2414,10 +2428,7 @@
                 <md-icon slot="icon">photo_library</md-icon>
                 Google Photos
               </md-filled-button>
-              <md-outlined-button class="wp-btn" href="https://t.me/cswalls" target="_blank" style="background: rgba(186, 26, 26, 0.15); border-radius: 999px; --md-outlined-button-label-text-color: #ba1a1a; --md-outlined-button-icon-color: #ba1a1a; --md-outlined-button-hover-label-text-color: #ba1a1a; --md-outlined-button-hover-icon-color: #ba1a1a;">
-                <md-icon slot="icon">send</md-icon>
-                Telegram
-              </md-outlined-button>
+              <md-filled-button class="wp-btn wp-tg-btn" href="https://t.me/cswalls" target="_blank"><md-icon slot="icon">send</md-icon>Telegram</md-filled-button>
             </div>
           </article>
 
