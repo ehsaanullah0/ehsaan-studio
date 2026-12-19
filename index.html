@@ -2231,36 +2231,64 @@
       --md-sys-color-on-surface-variant: #dbeeb0 !important;
     }
 
-    /* Minimal More Stuff Card */
+        /* Expressive Lavender More Stuff Card */
     .more-stuff-wrap {
       padding: 20px 0 36px;
     }
     .more-stuff-card {
-      padding: 26px 32px;
-      border-radius: 32px;
-      background: var(--md-sys-color-surface-container-high);
-      color: var(--md-sys-color-on-surface);
+      position: relative;
+      overflow: hidden;
+      padding: 32px 36px;
+      border-radius: 36px;
+      background: #eaddff;
+      color: #21005d;
       transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
     }
+    html[data-dark="true"] .more-stuff-card {
+      background: #4f378b;
+      color: #eaddff;
+    }
+    .more-stuff-card > * {
+      position: relative;
+      z-index: 1;
+    }
+    .more-stuff-shape-bg {
+      position: absolute;
+      right: -42px;
+      bottom: -48px;
+      width: 240px;
+      height: 240px;
+      fill: #d0bcff;
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: 0 !important;
+    }
+    html[data-dark="true"] .more-stuff-shape-bg {
+      fill: #381e72;
+      opacity: 0.7;
+    }
     .more-stuff-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.1);
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px rgba(79, 55, 139, 0.22);
     }
     .more-stuff-head {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .more-stuff-head md-icon {
-      color: var(--md-sys-color-primary);
-      font-size: 22px;
+      color: #4f378b;
+      font-size: 24px;
+    }
+    html[data-dark="true"] .more-stuff-head md-icon {
+      color: #eaddff;
     }
     .more-stuff-head h3 {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
     .more-stuff-list {
       display: grid;
@@ -2272,41 +2300,44 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 18px;
-      border-radius: 20px;
-      background: var(--md-sys-color-surface-container-low);
-      color: var(--md-sys-color-on-surface);
+      padding: 16px 20px;
+      border-radius: 24px;
+      background: rgba(79, 55, 139, 0.12);
+      color: #21005d;
       text-decoration: none;
       transition: background-color 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+    html[data-dark="true"] .more-stuff-item {
+      background: rgba(234, 221, 255, 0.14);
+      color: #f3ecff;
+    }
     .more-stuff-item:hover {
-      background: var(--md-sys-color-secondary-container);
-      color: var(--md-sys-color-on-secondary-container);
+      background: rgba(79, 55, 139, 0.22);
       transform: translateY(-2px);
+    }
+    html[data-dark="true"] .more-stuff-item:hover {
+      background: rgba(234, 221, 255, 0.24);
     }
     .more-stuff-item:active {
       transform: scale(0.97);
     }
     .more-stuff-item b {
       display: block;
-      font-size: 0.96rem;
-      font-weight: 700;
-      margin-bottom: 2px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 3px;
     }
     .more-stuff-item span {
       display: block;
-      font-size: 0.84rem;
-      color: var(--md-sys-color-on-surface-variant);
-      line-height: 1.35;
-    }
-    .more-stuff-item:hover span {
+      font-size: 0.85rem;
       color: inherit;
-      opacity: 0.88;
+      opacity: 0.86;
+      line-height: 1.35;
     }
     .more-stuff-item md-icon {
       font-size: 18px;
       flex-shrink: 0;
-      opacity: 0.7;
+      opacity: 0.8;
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
     }
     .more-stuff-item:hover md-icon {
@@ -2318,8 +2349,8 @@
         grid-template-columns: 1fr;
       }
       .more-stuff-card {
-        padding: 22px 20px;
-        border-radius: 26px;
+        padding: 24px 20px;
+        border-radius: 28px;
       }
     }
   </style>
@@ -2538,6 +2569,7 @@
       <section class="more-stuff-wrap">
         <div class="container">
           <div class="more-stuff-card">
+            <svg class="more-stuff-shape-bg spin-shape" viewBox="0 0 1 1" aria-hidden="true"><path d="M0.5000 0.0142C0.5365 0.0142 0.5730 0.0273 0.6019 0.0535C0.6313 0.0801 0.6700 0.0942 0.7096 0.0927C0.7876 0.0897 0.8551 0.1463 0.8657 0.2237C0.8711 0.2630 0.8916 0.2986 0.9230 0.3229C0.9847 0.3708 1.0000 0.4576 0.9584 0.5236C0.9372 0.5572 0.9301 0.5977 0.9385 0.6365C0.9550 0.7128 0.9109 0.7891 0.8366 0.8130C0.7988 0.8251 0.7673 0.8515 0.7488 0.8867C0.7124 0.9557 0.6296 0.9858 0.5573 0.9563C0.5206 0.9413 0.4794 0.9413 0.4427 0.9563C0.3704 0.9858 0.2876 0.9557 0.2512 0.8867C0.2327 0.8515 0.2012 0.8251 0.1634 0.8130C0.0891 0.7891 0.0450 0.7128 0.0615 0.6365C0.0699 0.5977 0.0628 0.5572 0.0416 0.5236C0.0000 0.4576 0.0153 0.3708 0.0770 0.3229C0.1084 0.2986 0.1289 0.2630 0.1343 0.2237C0.1449 0.1463 0.2124 0.0897 0.2904 0.0927C0.3300 0.0942 0.3687 0.0801 0.3981 0.0535C0.4270 0.0273 0.4635 0.0142 0.5000 0.0142Z"></path></svg>
             <div class="more-stuff-head">
               <md-icon>apps</md-icon>
               <h3>More Stuff</h3>
