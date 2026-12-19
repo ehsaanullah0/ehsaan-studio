@@ -2205,8 +2205,122 @@
       overflow-wrap: anywhere;
       word-break: break-word;
     }
-    #page-music {
+        #page-music {
       overflow-x: hidden;
+    }
+
+    /* CS Walls Card Theme (Material 3 Lime / Lemon Green) */
+    .theme-cswalls {
+      --card-bg: #dbeeb0 !important;
+      --card-border: #b6d17c !important;
+      --card-accent: #3d5600 !important;
+      --card-on-accent: #ffffff !important;
+      --card-container: #c5df8e !important;
+      --card-on-container: #182600 !important;
+      color: #182600 !important;
+      --md-sys-color-on-surface-variant: #182600 !important;
+    }
+    html[data-dark="true"] .theme-cswalls {
+      --card-bg: #31440d !important;
+      --card-border: #4e691a !important;
+      --card-accent: #d4ec9a !important;
+      --card-on-accent: #1c2800 !important;
+      --card-container: #223007 !important;
+      --card-on-container: #dbeeb0 !important;
+      color: #dbeeb0 !important;
+      --md-sys-color-on-surface-variant: #dbeeb0 !important;
+    }
+
+    /* Minimal More Stuff Card */
+    .more-stuff-wrap {
+      padding: 20px 0 36px;
+    }
+    .more-stuff-card {
+      padding: 26px 32px;
+      border-radius: 32px;
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+    }
+    .more-stuff-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.1);
+    }
+    .more-stuff-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .more-stuff-head md-icon {
+      color: var(--md-sys-color-primary);
+      font-size: 22px;
+    }
+    .more-stuff-head h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .more-stuff-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .more-stuff-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 20px;
+      background: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface);
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .more-stuff-item:hover {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      transform: translateY(-2px);
+    }
+    .more-stuff-item:active {
+      transform: scale(0.97);
+    }
+    .more-stuff-item b {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .more-stuff-item span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--md-sys-color-on-surface-variant);
+      line-height: 1.35;
+    }
+    .more-stuff-item:hover span {
+      color: inherit;
+      opacity: 0.88;
+    }
+    .more-stuff-item md-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+      opacity: 0.7;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    }
+    .more-stuff-item:hover md-icon {
+      transform: translate(2px, -2px);
+      opacity: 1;
+    }
+    @media (max-width: 1024px) {
+      .more-stuff-list {
+        grid-template-columns: 1fr;
+      }
+      .more-stuff-card {
+        padding: 22px 20px;
+        border-radius: 26px;
+      }
     }
   </style>
 </head>
@@ -2352,31 +2466,31 @@
         </div>
       </section>
 
-      <!-- Product 2: EhsaanQR -->
+      <!-- Product 2: CS Walls -->
       <section class="product-screen">
         <div class="container">
-          <div class="product-card theme-qr">
+          <div class="product-card theme-cswalls">
             <svg class="product-shape-bg spin-shape" viewBox="0 0 1 1" aria-hidden="true"><path d="M0.5000 0.0142C0.5365 0.0142 0.5730 0.0273 0.6019 0.0535C0.6313 0.0801 0.6700 0.0942 0.7096 0.0927C0.7876 0.0897 0.8551 0.1463 0.8657 0.2237C0.8711 0.2630 0.8916 0.2986 0.9230 0.3229C0.9847 0.3708 1.0000 0.4576 0.9584 0.5236C0.9372 0.5572 0.9301 0.5977 0.9385 0.6365C0.9550 0.7128 0.9109 0.7891 0.8366 0.8130C0.7988 0.8251 0.7673 0.8515 0.7488 0.8867C0.7124 0.9557 0.6296 0.9858 0.5573 0.9563C0.5206 0.9413 0.4794 0.9413 0.4427 0.9563C0.3704 0.9858 0.2876 0.9557 0.2512 0.8867C0.2327 0.8515 0.2012 0.8251 0.1634 0.8130C0.0891 0.7891 0.0450 0.7128 0.0615 0.6365C0.0699 0.5977 0.0628 0.5572 0.0416 0.5236C0.0000 0.4576 0.0153 0.3708 0.0770 0.3229C0.1084 0.2986 0.1289 0.2630 0.1343 0.2237C0.1449 0.1463 0.2124 0.0897 0.2904 0.0927C0.3300 0.0942 0.3687 0.0801 0.3981 0.0535C0.4270 0.0273 0.4635 0.0142 0.5000 0.0142Z"></path></svg>
             <div>
               <span class="product-badge">
-                <md-icon>qr_code_2</md-icon>
-                TypeScript &middot; Open Source
+                <md-icon>wallpaper</md-icon>
+                Kotlin &middot; Android Wallpaper Client
               </span>
-              <h3>EhsaanQR</h3>
+              <h3>CS Walls</h3>
               <p class="product-desc">
-                A feature-rich, fast, and customizable QR code generator built with TypeScript for instant sharing, styling, and export.
+                A Material 3 Expressive Android wallpaper client powered by Telegram (TDLib), revived with deep-level features and UI/UX improvements.
               </p>
               <ul class="feature-list">
-                <li><md-icon>check_circle</md-icon>Instant QR generation for URLs, text, and profiles</li>
-                <li><md-icon>check_circle</md-icon>Custom colors, styles, and clean vector/image export</li>
-                <li><md-icon>check_circle</md-icon>Lightweight TypeScript architecture with zero bloat</li>
+                <li><md-icon>check_circle</md-icon>Connect any public Telegram wallpaper channel via t.me link or @username</li>
+                <li><md-icon>check_circle</md-icon>Live 3-column channel preview with photo &amp; uncompressed document support</li>
+                <li><md-icon>check_circle</md-icon>Custom Telegram API login and storage channel management</li>
               </ul>
               <div class="cta">
-                <md-filled-button href="https://ehsaanqr.ai.studio" target="_blank">
-                  <md-icon slot="icon">open_in_new</md-icon>
-                  <span class="label-desktop">Open Web App</span><span class="label-mobile">Web App</span>
+                <md-filled-button href="https://github.com/ehsaanullah0/cswalls/releases/latest" target="_blank">
+                  <md-icon slot="icon">download</md-icon>
+                  <span class="label-desktop">Download</span><span class="label-mobile">Download</span>
                 </md-filled-button>
-                <md-outlined-button href="https://github.com/ehsaanullah0/ehsaanqr" target="_blank">
+                <md-outlined-button href="https://github.com/ehsaanullah0/cswalls" target="_blank">
                   <md-icon slot="icon">code</md-icon>
                   <span class="label-desktop">View on GitHub</span><span class="label-mobile">GitHub</span>
                 </md-outlined-button>
@@ -2386,41 +2500,7 @@
         </div>
       </section>
 
-      <!-- Product 3: EhsaanFlow -->
-      <section class="product-screen">
-        <div class="container">
-          <div class="product-card theme-flow">
-            <svg class="product-shape-bg spin-shape" viewBox="0 0 1 1" aria-hidden="true"><path d="M0.5000 0.0142C0.5365 0.0142 0.5730 0.0273 0.6019 0.0535C0.6313 0.0801 0.6700 0.0942 0.7096 0.0927C0.7876 0.0897 0.8551 0.1463 0.8657 0.2237C0.8711 0.2630 0.8916 0.2986 0.9230 0.3229C0.9847 0.3708 1.0000 0.4576 0.9584 0.5236C0.9372 0.5572 0.9301 0.5977 0.9385 0.6365C0.9550 0.7128 0.9109 0.7891 0.8366 0.8130C0.7988 0.8251 0.7673 0.8515 0.7488 0.8867C0.7124 0.9557 0.6296 0.9858 0.5573 0.9563C0.5206 0.9413 0.4794 0.9413 0.4427 0.9563C0.3704 0.9858 0.2876 0.9557 0.2512 0.8867C0.2327 0.8515 0.2012 0.8251 0.1634 0.8130C0.0891 0.7891 0.0450 0.7128 0.0615 0.6365C0.0699 0.5977 0.0628 0.5572 0.0416 0.5236C0.0000 0.4576 0.0153 0.3708 0.0770 0.3229C0.1084 0.2986 0.1289 0.2630 0.1343 0.2237C0.1449 0.1463 0.2124 0.0897 0.2904 0.0927C0.3300 0.0942 0.3687 0.0801 0.3981 0.0535C0.4270 0.0273 0.4635 0.0142 0.5000 0.0142Z"></path></svg>
-            <div>
-              <span class="product-badge">
-                <md-icon>task_alt</md-icon>
-                TypeScript &middot; Productivity
-              </span>
-              <h3>EhsaanFlow</h3>
-              <p class="product-desc">
-                A streamlined project management and task organizer tool built with TypeScript to keep workflows structured and focused.
-              </p>
-              <ul class="feature-list">
-                <li><md-icon>check_circle</md-icon>Organize tasks, milestones, and daily priorities</li>
-                <li><md-icon>check_circle</md-icon>Clean, distraction-free Material-inspired interface</li>
-                <li><md-icon>check_circle</md-icon>Built for speed and clarity in personal &amp; team projects</li>
-              </ul>
-              <div class="cta">
-                <md-filled-button href="https://ehsaanflow.ai.studio" target="_blank">
-                  <md-icon slot="icon">open_in_new</md-icon>
-                  <span class="label-desktop">Open Web App</span><span class="label-mobile">Web App</span>
-                </md-filled-button>
-                <md-outlined-button href="https://github.com/ehsaanullah0/ehsaanflow" target="_blank">
-                  <md-icon slot="icon">code</md-icon>
-                  <span class="label-desktop">View on GitHub</span><span class="label-mobile">GitHub</span>
-                </md-outlined-button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Product 4: EhsaanCompress -->
+      <!-- Product 3: EhsaanCompress -->
       <section class="product-screen">
         <div class="container">
           <div class="product-card theme-compress">
@@ -2440,15 +2520,50 @@
                 <li><md-icon>check_circle</md-icon>Fast, private, and effortless image optimization</li>
               </ul>
               <div class="cta">
-                <md-filled-button href="https://ehsaancompress.ai.studio" target="_blank">
-                  <md-icon slot="icon">open_in_new</md-icon>
-                  <span class="label-desktop">Open Web App</span><span class="label-mobile">Web App</span>
+                <md-filled-button href="https://github.com/ehsaanullah0/ehsaancompress/releases/latest" target="_blank">
+                  <md-icon slot="icon">download</md-icon>
+                  <span class="label-desktop">Download</span><span class="label-mobile">Download</span>
                 </md-filled-button>
                 <md-outlined-button href="https://github.com/ehsaanullah0/ehsaancompress" target="_blank">
                   <md-icon slot="icon">code</md-icon>
                   <span class="label-desktop">View on GitHub</span><span class="label-mobile">GitHub</span>
                 </md-outlined-button>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- More Stuff Card (Other Repositories) -->
+      <section class="more-stuff-wrap">
+        <div class="container">
+          <div class="more-stuff-card">
+            <div class="more-stuff-head">
+              <md-icon>apps</md-icon>
+              <h3>More Stuff</h3>
+            </div>
+            <div class="more-stuff-list">
+              <a class="more-stuff-item" href="https://github.com/ehsaanullah0/ehsaanflow" target="_blank">
+                <div>
+                  <b>EhsaanFlow</b>
+                  <span>Streamlined project management and task organizer.</span>
+                </div>
+                <md-icon>open_in_new</md-icon>
+              </a>
+              <a class="more-stuff-item" href="https://github.com/ehsaanullah0/ehsaanqr" target="_blank">
+                <div>
+                  <b>EhsaanQR</b>
+                  <span>Fast, customizable QR code generator in TypeScript.</span>
+                </div>
+                <md-icon>open_in_new</md-icon>
+              </a>
+              <a class="more-stuff-item" href="https://github.com/ehsaanullah0/m3linklock" target="_blank">
+                <div>
+                  <b>m3link-lock</b>
+                  <span>Lock URLs with AES-256 client-side encryption.</span>
+                </div>
+                <md-icon>open_in_new</md-icon>
+              </a>
             </div>
           </div>
         </div>
@@ -2903,9 +3018,11 @@
       <div>
         <h4>Products</h4>
         <a href="https://github.com/ehsaanullah0/ehsaanplay" target="_blank">EhsaanPlay</a>
+        <a href="https://github.com/ehsaanullah0/cswalls" target="_blank">CS Walls</a>
+        <a href="https://github.com/ehsaanullah0/ehsaancompress" target="_blank">EhsaanCompress</a>
         <a href="https://github.com/ehsaanullah0/ehsaanqr" target="_blank">EhsaanQR</a>
         <a href="https://github.com/ehsaanullah0/ehsaanflow" target="_blank">EhsaanFlow</a>
-        <a href="https://github.com/ehsaanullah0/ehsaancompress" target="_blank">EhsaanCompress</a>
+        <a href="https://github.com/ehsaanullah0/m3linklock" target="_blank">m3link-lock</a>
       </div>
       <div>
         <h4>Subsidiaries</h4>
